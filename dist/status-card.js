@@ -1561,7 +1561,7 @@ var Oi = {
 		on: Cn,
 		off: wn
 	}
-}, ki = [
+}, U = [
 	"alarm_control_panel",
 	"siren",
 	"lock",
@@ -1584,7 +1584,7 @@ var Oi = {
 	"timer",
 	"counter",
 	"calendar"
-], Ai = [
+], ki = [
 	"light",
 	"switch",
 	"fan",
@@ -1594,7 +1594,7 @@ var Oi = {
 	"humidifier",
 	"valve",
 	"remote"
-], ji = {
+], Ai = {
 	media_player: ["media_pause", "media_play"],
 	lock: ["lock", "unlock"],
 	vacuum: ["stop", "start"],
@@ -1602,7 +1602,7 @@ var Oi = {
 	lawn_mower: ["pause", "start_mowing"],
 	water_heater: ["turn_off", "turn_on"],
 	update: ["skip", "install"]
-}, Mi = [...Ai, ...Object.keys(ji)], Ni = [
+}, ji = [...ki, ...Object.keys(Ai)], Mi = [
 	"window",
 	"door",
 	"lock",
@@ -1614,7 +1614,7 @@ var Oi = {
 	"gate",
 	"shade",
 	"shutter"
-], Pi = {
+], Ni = {
 	binary_sensor: /* @__PURE__ */ "door.window.lock.motion.presence.occupancy.plug.power.battery.battery_charging.moving.running.gas.carbon_monoxide.vibration.cold.heat.moisture.connectivity.opening.garage_door.light.problem.safety.smoke.sound.tamper.update".split("."),
 	cover: [
 		"door",
@@ -1629,7 +1629,7 @@ var Oi = {
 		"shutter"
 	],
 	switch: ["switch", "outlet"]
-}, Fi = {
+}, Pi = {
 	alarm_control_panel: {
 		state_content: ["state", "last_changed"],
 		features: [{
@@ -1782,7 +1782,7 @@ var Oi = {
 		state_content: ["state", "last_changed"],
 		features: [{ type: "valve-open-close" }]
 	}
-}, Ii = {
+}, Fi = {
 	area_all: {
 		en: "Toggle all in {area}",
 		ar: "تبديل الكل في {area}",
@@ -5728,21 +5728,21 @@ var Oi = {
 		de: "Wird geladen…"
 	}
 };
-function U(e, t) {
-	let n = Ii[e];
+function W(e, t) {
+	let n = Fi[e];
 	return n ? t in n ? n[t] : t.startsWith("es-") && n["es-419"] ? n["es-419"] : t.startsWith("pt-") && n["pt-BR"] ? n["pt-BR"] : t.startsWith("zh-") && n["zh-Hans"] ? n["zh-Hans"] : t.startsWith("en-") && n.en || n.en ? n.en : e : e;
 }
 //#endregion
 //#region src/translations.ts
-function W(e, t, n) {
+function G(e, t, n) {
 	return e.localize(`component.${n}.entity_component._.state.${t}`) || t;
 }
-var Li = {
-	square: (e) => U("square", e.locale.language),
-	hide_content_name: (e) => U("hide_content_name", e.locale.language),
+var Ii = {
+	square: (e) => W("square", e.locale.language),
+	hide_content_name: (e) => W("hide_content_name", e.locale.language),
 	hide_person: (e) => `${e.localize("ui.common.hide")} ${e.localize("component.person.entity_component._.name")}`,
-	list_mode: (e) => U("list_mode", e.locale.language),
-	columns: (e) => U("columns", e.locale.language),
+	list_mode: (e) => W("list_mode", e.locale.language),
+	columns: (e) => W("columns", e.locale.language),
 	edit_filters: (e) => `${e.localize("ui.panel.lovelace.editor.common.edit")} ${e.localize("ui.components.subpage-data-table.filters")}`,
 	area: (e) => e.localize("ui.panel.lovelace.editor.card.area.name"),
 	floor: (e) => e.localize("ui.components.selectors.selector.types.floor"),
@@ -5752,37 +5752,37 @@ var Li = {
 	entities: (e) => e.localize("ui.panel.lovelace.editor.card.entities.name"),
 	extra_entities: (e) => `Extra ${e.localize("ui.panel.lovelace.editor.card.entities.name")}`,
 	entity: (e) => e.localize("ui.components.selectors.selector.types.entity"),
-	hide_filter: (e) => U("hide_filter", e.locale.language),
-	edit_domains_dc: (e) => U("edit_domains_dc", e.locale.language),
+	hide_filter: (e) => W("hide_filter", e.locale.language),
+	edit_domains_dc: (e) => W("edit_domains_dc", e.locale.language),
 	icon: (e) => e.localize("ui.components.selectors.selector.types.icon"),
 	color: (e) => e.localize("ui.panel.lovelace.editor.card.tile.color"),
-	background_color: (e) => U("background_color", e.locale.language),
-	multiple_areas: (e) => U("multiple_areas", e.locale.language),
-	multiple_floors: (e) => U("multiple_floors", e.locale.language),
-	show_total_number: (e) => U("show_total_number", e.locale.language),
-	show_total_entities: (e) => U("show_total_entities", e.locale.language),
+	background_color: (e) => W("background_color", e.locale.language),
+	multiple_areas: (e) => W("multiple_areas", e.locale.language),
+	multiple_floors: (e) => W("multiple_floors", e.locale.language),
+	show_total_number: (e) => W("show_total_number", e.locale.language),
+	show_total_entities: (e) => W("show_total_entities", e.locale.language),
 	appearance: (e) => e.localize("ui.panel.lovelace.editor.card.tile.appearance") || "Appearance",
 	tap_action: (e) => e.localize("ui.panel.lovelace.editor.card.generic.tap_action"),
 	hold_action: (e) => e.localize("ui.panel.lovelace.editor.card.generic.hold_action"),
 	double_tap_action: (e) => e.localize("ui.panel.lovelace.editor.card.generic.double_tap_action"),
-	popup_card: (e) => U("popup_card_type", e.locale.language),
-	styles: (e) => U("styles", e.locale.language),
-	group_id: (e) => U("group_id", e.locale.language),
-	group_icon: (e) => U("group_icon", e.locale.language),
-	group_status: (e) => `${U("group_status", e.locale.language)} (${e.localize("ui.panel.lovelace.editor.card.config.optional")})`,
+	popup_card: (e) => W("popup_card_type", e.locale.language),
+	styles: (e) => W("styles", e.locale.language),
+	group_id: (e) => W("group_id", e.locale.language),
+	group_icon: (e) => W("group_icon", e.locale.language),
+	group_status: (e) => `${W("group_status", e.locale.language)} (${e.localize("ui.panel.lovelace.editor.card.config.optional")})`,
 	hide: (e) => e.localize("ui.common.hide"),
 	state: (e) => e.localize("ui.components.entity.entity-state-picker.state"),
 	invert: (e) => e.localize("ui.dialogs.entity_registry.editor.invert.label"),
 	invert_state: (e) => e.localize("ui.dialogs.entity_registry.editor.invert.label"),
 	show_entity_picture: (e) => e.localize("ui.panel.lovelace.editor.card.tile.show_entity_picture"),
 	name: (e) => e.localize("ui.common.name"),
-	no_scroll: (e) => U("no_scroll", e.locale.language),
+	no_scroll: (e) => W("no_scroll", e.locale.language),
 	popup: () => "Popup",
-	ungroup_areas: (e) => U("ungroup_areas", e.locale.language),
-	popup_sort: (e) => U("popup_sort", e.locale.language),
+	ungroup_areas: (e) => W("ungroup_areas", e.locale.language),
+	popup_sort: (e) => W("popup_sort", e.locale.language),
 	state_content: (e) => e.localize("ui.panel.lovelace.editor.card.tile.state_content"),
-	hide_card_if_empty: (e) => U("hide_card_if_empty", e.locale.language),
-	display_mode: (e) => U("display_mode", e.locale.language),
+	hide_card_if_empty: (e) => W("hide_card_if_empty", e.locale.language),
+	display_mode: (e) => W("display_mode", e.locale.language),
 	badge_color: (e) => `Badge ${e.localize("ui.panel.lovelace.editor.card.tile.color")}`,
 	badge_text_color: (e) => `Badge ${e.localize("component.text.entity_component._.name")} ${e.localize("ui.panel.lovelace.editor.card.tile.color")}`,
 	person: (e) => e.localize("component.person.entity_component._.name"),
@@ -5790,30 +5790,30 @@ var Li = {
 	person_away_color: (e) => `${e.localize("component.person.entity_component._.state.not_home")} ${e.localize("ui.panel.lovelace.editor.card.tile.color")}`,
 	person_home_icon: (e) => `${e.localize("component.person.entity_component._.state.home")} ${e.localize("ui.components.selectors.selector.types.icon")}`,
 	person_away_icon: (e) => `${e.localize("component.person.entity_component._.state.not_home")} ${e.localize("ui.components.selectors.selector.types.icon")}`,
-	no_background: (e) => U("no_background", e.locale.language),
+	no_background: (e) => W("no_background", e.locale.language),
 	activate_state_color: (e) => `${e.localize("ui.panel.lovelace.editor.card.generic.state_color")}`
 };
-function Ri(e, t, n) {
-	return t && n ? t === "switch" && n === "switch" ? zi(e, e.localize("component.switch.entity_component._.name")) : zi(e, e.localize(`ui.dialogs.entity_registry.editor.device_classes.${t}.${n}`)) : t ? zi(e, e.localize(`component.${t}.entity_component._.name`)) : e.localize("ui.panel.lovelace.editor.card.entities.name");
+function Li(e, t, n) {
+	return t && n ? t === "switch" && n === "switch" ? Ri(e, e.localize("component.switch.entity_component._.name")) : Ri(e, e.localize(`ui.dialogs.entity_registry.editor.device_classes.${t}.${n}`)) : t ? Ri(e, e.localize(`component.${t}.entity_component._.name`)) : e.localize("ui.panel.lovelace.editor.card.entities.name");
 }
-function zi(e, t) {
-	let n = e.locale.language, r = Ii.entities_in[n] ?? Ii.entities_in[n.split("-")[0]];
+function Ri(e, t) {
+	let n = e.locale.language, r = Fi.entities_in[n] ?? Fi.entities_in[n.split("-")[0]];
 	return r ? r.replace("{name}", t) : `${e.localize("ui.panel.lovelace.editor.card.entities.name")} in ${t}`;
 }
-function Bi(e, t) {
-	if (ki.includes(t)) return e.localize(`component.${t}.entity_component._.name`) || t;
-	for (let [n, r] of Object.entries(Pi)) if (r.includes(t)) return e.localize(`ui.dialogs.entity_registry.editor.device_classes.${n}.${t}`) || t;
+function zi(e, t) {
+	if (U.includes(t)) return e.localize(`component.${t}.entity_component._.name`) || t;
+	for (let [n, r] of Object.entries(Ni)) if (r.includes(t)) return e.localize(`ui.dialogs.entity_registry.editor.device_classes.${n}.${t}`) || t;
 	return e.localize(`ui.panel.lovelace.editor.card.area.${t}`);
 }
-function Vi(e, t, n, r) {
+function Bi(e, t, n, r) {
 	if (/^key_\d+$/.test(t.name)) return e.localize("ui.components.related-filter-menu.filter") || "Filter";
-	if (t.name === "header") return Ri(e, n, r);
-	let i = Li[t.name];
-	return i ? i(e) : Bi(e, t.name);
+	if (t.name === "header") return Li(e, n, r);
+	let i = Ii[t.name];
+	return i ? i(e) : zi(e, t.name);
 }
 //#endregion
 //#region src/card-styles.ts
-var G = (e, t) => {
+var K = (e, t) => {
 	if (!e) return {};
 	if (typeof e == "object") return Object.entries(e).reduce((e, [t, n]) => {
 		let r = t.startsWith("--") ? t : t.replace(/-([a-z])/g, (e, t) => t.toUpperCase());
@@ -5830,7 +5830,7 @@ var G = (e, t) => {
 		return e;
 	}, {});
 	return t && t.set(n, r), r;
-}, Hi = (e, t, n) => t && t._parsedCss ? t._parsedCss : e ? G(e, n) : {}, Ui = s`
+}, Vi = (e, t, n) => t && t._parsedCss ? t._parsedCss : e ? K(e, n) : {}, Hi = s`
   :host-context(hui-badge[preview]) {
     max-width: 500px;
     overflow: hidden;
@@ -6056,53 +6056,53 @@ var G = (e, t) => {
     40% { transform: translateY(-6px); }
     60% { transform: translateY(-3px); }
   }
-`, Wi = [
+`, Ui = [
 	"button",
 	"icon",
 	"name",
 	"state"
-], Gi = (e) => e.filter((e) => e && typeof e == "object").map((e) => ({
+], Wi = (e) => e.filter((e) => e && typeof e == "object").map((e) => ({
 	min: Number(e.min ?? 0),
-	styles: Object.fromEntries(Wi.filter((t) => e[t]).map((t) => [t, G(e[t])]))
-})).filter((e) => !Number.isNaN(e.min)).sort((e, t) => t.min - e.min), Ki = (e, t) => e?.find((e) => t >= e.min)?.styles ?? {}, qi = (e) => {
+	styles: Object.fromEntries(Ui.filter((t) => e[t]).map((t) => [t, K(e[t])]))
+})).filter((e) => !Number.isNaN(e.min)).sort((e, t) => t.min - e.min), Gi = (e, t) => e?.find((e) => t >= e.min)?.styles ?? {}, Ki = (e) => {
 	let t = /* @__PURE__ */ new Map();
 	return (e ?? []).forEach((e) => {
 		if (e.type) {
 			let n = { ...e };
-			if (n.styles?.card && (n._parsedCss = G(n.styles.card)), n.styles?.button) {
-				let e = G(n.styles.button);
+			if (n.styles?.card && (n._parsedCss = K(n.styles.card)), n.styles?.button) {
+				let e = K(n.styles.button);
 				n._parsedCss = {
 					...n._parsedCss,
 					...e
 				};
 			}
-			n.styles?.icon && (n._parsedIconCss = G(n.styles.icon)), n.styles?.name && (n._parsedNameCss = G(n.styles.name)), n.styles?.state && (n._parsedStateCss = G(n.styles.state)), Array.isArray(n.styles?.count) && (n._countLevels = Gi(n.styles.count)), t.set(n.type.toLowerCase(), n);
+			n.styles?.icon && (n._parsedIconCss = K(n.styles.icon)), n.styles?.name && (n._parsedNameCss = K(n.styles.name)), n.styles?.state && (n._parsedStateCss = K(n.styles.state)), Array.isArray(n.styles?.count) && (n._countLevels = Wi(n.styles.count)), t.set(n.type.toLowerCase(), n);
 		}
 	}), t;
 };
-function K(e, t, n) {
-	if (t) return (n || qi(e.customization)).get(t.toLowerCase());
+function q(e, t, n) {
+	if (t) return (n || Ki(e.customization)).get(t.toLowerCase());
 }
-function Ji(e, t, n, r, i) {
-	let a = K(e, B(n, r), i);
+function qi(e, t, n, r, i) {
+	let a = q(e, B(n, r), i);
 	if (a && a[t] !== void 0) return a[t];
 }
-function Yi(e, t, n, r, i) {
-	let a = K(e, B(t, n), i);
+function Ji(e, t, n, r, i) {
+	let a = q(e, B(t, n), i);
 	if (a?.show_entity_picture === !0 && r && r.attributes && r.attributes.entity_picture) return r.attributes.entity_picture;
 	if (a && a.icon) return a.icon;
 	if (r && r.attributes && r.attributes.icon) return r.attributes.icon;
 	let o = a?.invert === !0, s = t;
-	return !n && t.includes(".") && (s = t.split(".")[0]), Xi(s, n, o ? "off" : "on") ?? "";
+	return !n && t.includes(".") && (s = t.split(".")[0]), Yi(s, n, o ? "off" : "on") ?? "";
 }
-function Xi(e, t, n = "on") {
+function Yi(e, t, n = "on") {
 	let r = Oi[e];
 	if (!r) return;
 	let i = t ? r[t] : void 0;
 	return typeof i == "string" ? i : i ? i[n] || i.on || i.off : r[n] || r.on || r.off;
 }
-function Zi(e, t, n, r) {
-	let i = K(e, B(t, n), r), a = (e) => e.length === 4 ? `rgba(${e[0]},${e[1]},${e[2]},${e[3]})` : `rgb(${e[0]},${e[1]},${e[2]})`;
+function Xi(e, t, n, r) {
+	let i = q(e, B(t, n), r), a = (e) => e.length === 4 ? `rgba(${e[0]},${e[1]},${e[2]},${e[3]})` : `rgb(${e[0]},${e[1]},${e[2]})`;
 	if (i && Array.isArray(i.background_color)) {
 		let e = i.background_color;
 		if (e.length >= 3) return a(e);
@@ -6113,76 +6113,76 @@ function Zi(e, t, n, r) {
 	}
 	return "rgba(var(--rgb-primary-text-color), 0.15)";
 }
-function Qi(e, t, n, r) {
-	return Ji(e, "icon_color", t, n, r) || e.color;
+function Zi(e, t, n, r) {
+	return qi(e, "icon_color", t, n, r) || e.color;
 }
-function $i(e, t, n, r, i) {
-	return Ji(e, "name", t, n, i) || r?.attributes.friendly_name;
+function Qi(e, t, n, r, i) {
+	return qi(e, "name", t, n, i) || r?.attributes.friendly_name;
 }
-function ea(e, t, n, r) {
-	return Ji(e, "icon_css", t, n, r);
+function $i(e, t, n, r) {
+	return qi(e, "icon_css", t, n, r);
+}
+function ea(e, t) {
+	let n = G(e, "home", "device_tracker"), r = G(e, "not_home", "device_tracker");
+	return t ? r : n;
 }
 function ta(e, t) {
-	let n = W(e, "home", "device_tracker"), r = W(e, "not_home", "device_tracker");
+	let n = G(e, "open", "cover"), r = G(e, "closed", "cover");
 	return t ? r : n;
 }
 function na(e, t) {
-	let n = W(e, "open", "cover"), r = W(e, "closed", "cover");
-	return t ? r : n;
+	return t === "home" ? G(e, "home", "person") : t === "not_home" ? G(e, "not_home", "person") : t ?? "unknown";
 }
-function ra(e, t) {
-	return t === "home" ? W(e, "home", "person") : t === "not_home" ? W(e, "not_home", "person") : t ?? "unknown";
-}
-function ia(e, t, n, r) {
-	if (n && Ni.includes(n)) return na(e, t);
-	let i = W(e, r ?? "on", "light"), a = W(e, r ?? "off", "light");
+function ra(e, t, n, r) {
+	if (n && Mi.includes(n)) return ta(e, t);
+	let i = G(e, r ?? "on", "light"), a = G(e, r ?? "off", "light");
 	return t ? a : i;
 }
-function aa(e, t, n, r, i, a) {
-	let o = K(t, B(n, r), a)?.invert === !0;
+function ia(e, t, n, r, i, a) {
+	let o = q(t, B(n, r), a)?.invert === !0;
 	switch (n) {
-		case "device_tracker": return ta(e, o);
+		case "device_tracker": return ea(e, o);
 		case "lock":
-		case "cover": return na(e, o);
-		case "person": return ra(e, i);
-		default: return ia(e, o, r, i);
+		case "cover": return ta(e, o);
+		case "person": return na(e, i);
+		default: return ra(e, o, r, i);
 	}
 }
-function oa(e) {
+function aa(e) {
 	if (e && e !== "state") return /^(#|rgb|hsl|var\()/.test(e) ? e : `var(--${e}-color)`;
 }
-function sa(e, t = {}) {
+function oa(e, t = {}) {
 	let { color: n, background_color: r, square: i, isNotHome: a } = t, o = {
 		"border-radius": i ? "20%" : "50%",
 		"background-color": r,
-		color: oa(n)
+		color: aa(n)
 	};
 	return e === "person" && a && (o.filter = "grayscale(100%)"), o;
 }
 //#endregion
 //#region src/card-actions.ts
-function ca(e, t, n) {
+function sa(e, t, n) {
 	if (t.length === 0) {
 		console.warn(`No active entities found for domain: ${n}`);
 		return;
 	}
-	if (Ai.includes(n)) {
+	if (ki.includes(n)) {
 		e.callService(n, "toggle", { entity_id: t.map((e) => e.entity_id) });
 		return;
 	}
-	let r = ji[n];
+	let r = Ai[n];
 	if (r) for (let i of t) {
 		let [t, a] = r;
 		e.callService(n, wi(i, n) ? t : a, { entity_id: i.entity_id });
 	}
 }
-function la(e, t, n, r) {
+function ca(e, t, n, r) {
 	let i = `${t}_action`;
-	return Ji(e, i, n, r) || e[i];
+	return qi(e, i, n, r) || e[i];
 }
-function ua(e, t, n, r, i, a, o) {
+function la(e, t, n, r, i, a, o) {
 	a.stopPropagation();
-	let s = a.detail.action, c = la(n, s, r, i), l = typeof c == "string" && c === "more-info" || typeof c == "object" && c?.action === "more-info", u = typeof c == "string" && c === "toggle" || typeof c == "object" && c?.action === "toggle";
+	let s = a.detail.action, c = ca(n, s, r, i), l = typeof c == "string" && c === "more-info" || typeof c == "object" && c?.action === "more-info", u = typeof c == "string" && c === "toggle" || typeof c == "object" && c?.action === "toggle";
 	if (r.includes(".")) {
 		let e = r, n = R(e);
 		if (u) {
@@ -6195,14 +6195,14 @@ function ua(e, t, n, r, i, a, o) {
 		}
 	}
 	l || c === void 0 ? o.selectDomain(r, i) : u ? o.toggleDomain(r, i) : li(e, t, {
-		tap_action: la(n, "tap", r, i),
-		hold_action: la(n, "hold", r, i),
-		double_tap_action: la(n, "double_tap", r, i)
+		tap_action: ca(n, "tap", r, i),
+		hold_action: ca(n, "hold", r, i),
+		double_tap_action: ca(n, "double_tap", r, i)
 	}, s);
 }
 //#endregion
 //#region \0@oxc-project+runtime@0.153.0/helpers/esm/decorate.js
-function q(e, t, n, r) {
+function J(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
@@ -6210,9 +6210,40 @@ function q(e, t, n, r) {
 }
 //#endregion
 //#region src/popup-dialog.ts
-var J = class extends k {
+var ua = class extends k {
 	constructor(...e) {
-		super(...e), this.open = !1, this.title = "", this.content = "", this._showAll = !1, this._cardEls = /* @__PURE__ */ new Map(), this._lastEntityIds = [], this._activeEntities = [], this._allEntities = [], this._currentEntitiesCache = [], this._opener = null, this._handleMoreInfo = (e) => {
+		super(...e), this.open = !1, this._close = () => {
+			this.closeDialog();
+		}, this._onDialogClosed = (e) => {
+			let t = e.target;
+			t && t.tagName !== "HA-ADAPTIVE-DIALOG" || (this.open = !1, this._onClosedCleanup(), this._dispatchClosedEvents(), this._resolveClose(!0));
+		};
+	}
+	_onClosedCleanup() {}
+	_dispatchClosedEvents() {
+		this.dispatchEvent(new CustomEvent("dialog-closed", {
+			bubbles: !0,
+			composed: !0,
+			detail: { dialog: this.localName }
+		}));
+	}
+	_resolveClose(e) {
+		let t = this._closeResolve;
+		this._closePromise = void 0, this._closeResolve = void 0, t?.(e);
+	}
+	closeDialog() {
+		return this._closePromise ? this._closePromise : this.open ? this.renderRoot.querySelector("ha-adaptive-dialog") ? (this._closePromise = new Promise((e) => {
+			this._closeResolve = e;
+		}), this.open = !1, this._closePromise) : (this.open = !1, this._onClosedCleanup(), this._dispatchClosedEvents(), !0) : !0;
+	}
+	disconnectedCallback() {
+		super.disconnectedCallback(), this._resolveClose(!0);
+	}
+};
+J([A({ type: Boolean })], ua.prototype, "open", void 0);
+var Y = class extends ua {
+	constructor(...e) {
+		super(...e), this.title = "", this.content = "", this._showAll = !1, this._cardEls = /* @__PURE__ */ new Map(), this._lastEntityIds = [], this._activeEntities = [], this._allEntities = [], this._currentEntitiesCache = [], this._opener = null, this._handleMoreInfo = (e) => {
 			if (this._opener) {
 				e.stopPropagation();
 				let t = new CustomEvent("hass-more-info", {
@@ -6222,29 +6253,14 @@ var J = class extends k {
 				});
 				this._opener.dispatchEvent(t);
 			}
-		}, this._historyPushed = !1, this._close = () => {
-			this.open && (this.open = !1, this._popHistory());
-		}, this._onDialogClosed = (e) => {
-			let t = e.target;
-			t && t.tagName !== "HA-ADAPTIVE-DIALOG" || (this.open = !1, this._popHistory(), this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear(), this.dispatchEvent(new CustomEvent("dialog-closed", {
-				bubbles: !0,
-				composed: !0,
-				detail: { dialog: this }
-			})), this.dispatchEvent(new CustomEvent("popup-closed", {
-				bubbles: !0,
-				composed: !0,
-				detail: { dialog: this }
-			})));
-		}, this._onPopState = () => {
-			this.open && !window.history.state?.statusCardPopup && (this._historyPushed = !1, this.open = !1);
-		}, this._entities = [], this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Vi(this.hass, e, t, n), this._popupCardConfigCache = /* @__PURE__ */ new Map(), this._cardElementCache = /* @__PURE__ */ new Map(), this._sortEntitiesMemo = I((e, t, n, r) => {
+		}, this._entities = [], this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Bi(this.hass, e, t, n), this._popupCardConfigCache = /* @__PURE__ */ new Map(), this._cardElementCache = /* @__PURE__ */ new Map(), this._sortEntitiesMemo = I((e, t, n, r) => {
 			let i = r?.states ?? {}, a = e.slice();
 			if (t === "state") {
 				let e = Si(i, n);
 				return a.sort((t, n) => {
 					let i = +!this._isEntityActive(t), a = +!this._isEntityActive(n);
 					if (i !== a) return i - a;
-					let o = R(t.entity_id), s = R(n.entity_id), c = r ? W(r, t.state, o) : t.state, l = r ? W(r, n.state, s) : n.state, u = (c || "").localeCompare(l || "");
+					let o = R(t.entity_id), s = R(n.entity_id), c = r ? G(r, t.state, o) : t.state, l = r ? G(r, n.state, s) : n.state, u = (c || "").localeCompare(l || "");
 					return u === 0 ? e(t.entity_id, n.entity_id) : u;
 				});
 			}
@@ -6277,7 +6293,7 @@ var J = class extends k {
 		return this._hass;
 	}
 	async showDialog(e) {
-		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this.open = !0, window.history.pushState({ statusCardPopup: !0 }, ""), this._historyPushed = !0, await Di(), !customElements.get("hui-tile-card")) try {
+		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this._resolveClose(!1), this.open = !0, await Di(), !customElements.get("hui-tile-card")) try {
 			await customElements.whenDefined("hui-tile-card");
 		} catch (e) {
 			console.debug("status-card: hui-tile-card not defined", e);
@@ -6289,14 +6305,18 @@ var J = class extends k {
 			e && (e.style.removeProperty("--dialog-transform"), e.style.removeProperty("--dialog-transition"));
 		}
 	}
-	_popHistory() {
-		this._historyPushed && (this._historyPushed = !1, window.history.state?.statusCardPopup && window.history.back());
+	_onClosedCleanup() {
+		this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear();
 	}
-	connectedCallback() {
-		super.connectedCallback(), window.addEventListener("popstate", this._onPopState);
+	_dispatchClosedEvents() {
+		super._dispatchClosedEvents(), this.dispatchEvent(new CustomEvent("popup-closed", {
+			bubbles: !0,
+			composed: !0,
+			detail: { dialog: this }
+		}));
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), window.removeEventListener("popstate", this._onPopState), this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear();
+		super.disconnectedCallback(), this._onClosedCleanup();
 	}
 	_getPopupCardConfig(e) {
 		let t = this.card;
@@ -6307,7 +6327,7 @@ var J = class extends k {
 				entity: e.entity_id
 			};
 		}
-		let n = R(e.entity_id), r = B(this.selectedDomain || n, this.selectedDomain ? this.selectedDeviceClass : this.hass?.states?.[e.entity_id]?.attributes?.device_class), i = (typeof t?.getCustomizationForType == "function" ? t.getCustomizationForType(r) : void 0)?.popup_card, a = i && typeof i.type == "string" && i.type || "tile", o = a === "tile" ? Fi[n] ?? {} : {}, s = {};
+		let n = R(e.entity_id), r = B(this.selectedDomain || n, this.selectedDomain ? this.selectedDeviceClass : this.hass?.states?.[e.entity_id]?.attributes?.device_class), i = (typeof t?.getCustomizationForType == "function" ? t.getCustomizationForType(r) : void 0)?.popup_card, a = i && typeof i.type == "string" && i.type || "tile", o = a === "tile" ? Pi[n] ?? {} : {}, s = {};
 		if (i && typeof i == "object") {
 			let { type: e, entity: t, ...n } = i;
 			s = n;
@@ -6418,7 +6438,7 @@ var J = class extends k {
 		let t = this.selectedDomain;
 		if (!t) return;
 		let n = this._entities.filter((t) => this.getAreaForEntity(t) === e);
-		n.length !== 0 && ca(this.hass, n, t);
+		n.length !== 0 && sa(this.hass, n, t);
 	}
 	getAreaForEntity(e) {
 		let t = this.hass?.entities[e.entity_id];
@@ -6433,17 +6453,17 @@ var J = class extends k {
 	}
 	get _isToggleableDomain() {
 		let e = this.selectedDomain;
-		return !e || e.includes(".") ? !1 : Mi.includes(e);
+		return !e || e.includes(".") ? !1 : ji.includes(e);
 	}
 	_getDomainToggleLabel(e) {
 		let t = this.selectedDomain;
 		if (!t) return e ? this.hass.localize("ui.card.common.turn_on") : this.hass.localize("ui.card.common.turn_off");
 		let n = e ? "on" : "off";
-		return U(Mi.includes(t) ? `${n}_${t}` : `toggle_${n}`, this.hass.locale.language);
+		return W(ji.includes(t) ? `${n}_${t}` : `toggle_${n}`, this.hass.locale.language);
 	}
 	_getDomainAreaToggleLabel(e) {
 		let t = this.selectedDomain;
-		return U(t && Mi.includes(t) ? `area_${t}` : "area_all", this.hass.locale.language).replace("{area}", e);
+		return W(t && ji.includes(t) ? `area_${t}` : "area_all", this.hass.locale.language).replace("{area}", e);
 	}
 	_configHash(e) {
 		return JSON.stringify(e);
@@ -6455,7 +6475,7 @@ var J = class extends k {
 		}
 	}
 	_renderAreaHeader(e, t, n = "") {
-		let r = t.get(e) ?? (e === "unassigned" ? U("unassigned", this.hass.locale.language) : e);
+		let r = t.get(e) ?? (e === "unassigned" ? W("unassigned", this.hass.locale.language) : e);
 		return w`
       <div class="area-header">
         <h4>${r}${n}</h4>
@@ -6497,7 +6517,7 @@ var J = class extends k {
         <span slot="headerTitle">
           ${(() => {
 			let e = this.selectedGroup, t = this.card;
-			return e !== void 0 && t._config?.content?.[e] ? zi(this.hass, t._config.content[e]) : this.selectedDomain && this.selectedDeviceClass ? this.computeLabel({ name: "header" }, this.selectedDomain, this.selectedDeviceClass) : this.computeLabel({ name: "header" }, this.selectedDomain || void 0);
+			return e !== void 0 && t._config?.content?.[e] ? Ri(this.hass, t._config.content[e]) : this.selectedDomain && this.selectedDeviceClass ? this.computeLabel({ name: "header" }, this.selectedDomain, this.selectedDeviceClass) : this.computeLabel({ name: "header" }, this.selectedDomain || void 0);
 		})()}
         </span>
 
@@ -6728,20 +6748,10 @@ var J = class extends k {
   `;
 	}
 };
-q([A({ type: Boolean })], J.prototype, "open", void 0), q([A({ type: String })], J.prototype, "title", void 0), q([A({ type: String })], J.prototype, "selectedDomain", void 0), q([A({ type: String })], J.prototype, "selectedDeviceClass", void 0), q([A({ type: String })], J.prototype, "content", void 0), q([A({ attribute: !1 })], J.prototype, "card", void 0), q([j()], J.prototype, "_showAll", void 0), q([j()], J.prototype, "selectedGroup", void 0), q([j()], J.prototype, "_entities", void 0), customElements.define("status-card-popup", J);
-var Y = class extends k {
+J([A({ type: String })], Y.prototype, "title", void 0), J([A({ type: String })], Y.prototype, "selectedDomain", void 0), J([A({ type: String })], Y.prototype, "selectedDeviceClass", void 0), J([A({ type: String })], Y.prototype, "content", void 0), J([A({ attribute: !1 })], Y.prototype, "card", void 0), J([j()], Y.prototype, "_showAll", void 0), J([j()], Y.prototype, "selectedGroup", void 0), J([j()], Y.prototype, "_entities", void 0), customElements.define("status-card-popup", Y);
+var da = class extends ua {
 	constructor(...e) {
-		super(...e), this.open = !1, this._historyPushed = !1, this._onPopState = () => {
-			this.open && !window.history.state?.statusCardPopupConfirm && (this._historyPushed = !1, this.open = !1);
-		}, this._close = () => {
-			this.open && (this.open = !1, this._popHistory());
-		}, this._onDialogClosed = (e) => {
-			let t = e.target;
-			t && t.tagName !== "HA-ADAPTIVE-DIALOG" || (this.open = !1, this._popHistory(), this.dispatchEvent(new CustomEvent("dialog-closed", {
-				bubbles: !0,
-				composed: !0
-			})));
-		}, this._confirm = () => {
+		super(...e), this._confirm = () => {
 			try {
 				this.card?.toggleDomain?.(this.selectedDomain, this.selectedDeviceClass);
 			} catch (e) {
@@ -6751,16 +6761,7 @@ var Y = class extends k {
 		};
 	}
 	showDialog(e) {
-		this.hass = e.hass, this.card = e.card, this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.open = !0, window.history.pushState({ statusCardPopupConfirm: !0 }, ""), this._historyPushed = !0, this.requestUpdate();
-	}
-	_popHistory() {
-		this._historyPushed && (this._historyPushed = !1, window.history.state?.statusCardPopupConfirm && window.history.back());
-	}
-	connectedCallback() {
-		super.connectedCallback(), window.addEventListener("popstate", this._onPopState);
-	}
-	disconnectedCallback() {
-		super.disconnectedCallback(), window.removeEventListener("popstate", this._onPopState);
+		this.hass = e.hass, this.card = e.card, this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this._resolveClose(!1), this.open = !0, this.requestUpdate();
 	}
 	render() {
 		if (!this.hass || !this.card) return w``;
@@ -6801,21 +6802,21 @@ var Y = class extends k {
     `;
 	}
 };
-q([A({ type: Boolean })], Y.prototype, "open", void 0), q([A({ attribute: !1 })], Y.prototype, "hass", void 0), q([A({ attribute: !1 })], Y.prototype, "card", void 0), q([A({ type: String })], Y.prototype, "selectedDomain", void 0), q([A({ type: String })], Y.prototype, "selectedDeviceClass", void 0), customElements.define("status-card-popup-confirmation", Y);
+J([A({ attribute: !1 })], da.prototype, "hass", void 0), J([A({ attribute: !1 })], da.prototype, "card", void 0), J([A({ type: String })], da.prototype, "selectedDomain", void 0), J([A({ type: String })], da.prototype, "selectedDeviceClass", void 0), customElements.define("status-card-popup-confirmation", da);
 //#endregion
 //#region src/card-items.ts
-var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.startsWith("person.") && !t.includes(e.entity_id) && !e.labels?.some((e) => n.includes(e)) && !e.hidden).map((e) => e.entity_id).reverse(), fa = (e, t) => e.map((e) => t[e]).filter((e) => !!e), pa = (e, t, n) => {
+var fa = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.startsWith("person.") && !t.includes(e.entity_id) && !e.labels?.some((e) => n.includes(e)) && !e.hidden).map((e) => e.entity_id).reverse(), pa = (e, t) => e.map((e) => t[e]).filter((e) => !!e), ma = (e, t, n) => {
 	let r = e.content || [];
 	return e.extra_entities ? e.extra_entities.reduce((i, a) => {
 		if (!r.includes(a)) return i;
 		let o = t[a];
 		if (!o) return i;
-		let s = K(e, a, n);
+		let s = q(e, a, n);
 		if (s && s.state !== void 0 && s.invert_state !== void 0) {
 			let e = s.invert_state === "true", t = o.state === s.state;
 			if (!e && !t || e && t) return i;
 		}
-		let c = r.indexOf(a), l = c >= 0 ? c : 0, u = Yi(e, a, void 0, o, n), d = $i(e, a, void 0, o, n) ?? o.attributes.friendly_name ?? a, f = Ji(e, "icon_color", a, void 0, n) || (s?.activate_state_color ?? e.activate_state_color ? ei(o) : void 0) || e.color, p = ea(e, a, void 0, n), m = Zi(e, a, void 0, n);
+		let c = r.indexOf(a), l = c >= 0 ? c : 0, u = Ji(e, a, void 0, o, n), d = Qi(e, a, void 0, o, n) ?? o.attributes.friendly_name ?? a, f = qi(e, "icon_color", a, void 0, n) || (s?.activate_state_color ?? e.activate_state_color ? ei(o) : void 0) || e.color, p = $i(e, a, void 0, n), m = Xi(e, a, void 0, n);
 		return i.push({
 			type: "extra",
 			panel: a,
@@ -6828,7 +6829,7 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 			background_color: m
 		}), i;
 	}, []) : [];
-}, ma = (e, t) => e.map((e, n) => {
+}, ha = (e, t) => e.map((e, n) => {
 	let r = t.find((t) => t.group_id === e);
 	if (r && vi(r)) return {
 		type: "group",
@@ -6836,11 +6837,11 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 		order: n,
 		ruleset: r
 	};
-}).filter((e) => !!e), ha = (e) => e.map((e, t) => e.includes(" - ") ? null : {
+}).filter((e) => !!e), ga = (e) => e.map((e, t) => e.includes(" - ") ? null : {
 	type: "domain",
 	domain: yi(e),
 	order: t
-}).filter((e) => e !== null), ga = (e) => e.map((e, t) => {
+}).filter((e) => e !== null), _a = (e) => e.map((e, t) => {
 	if (!e.includes(" - ")) return null;
 	let { domain: n, deviceClass: r } = bi(e);
 	return {
@@ -6849,7 +6850,7 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 		deviceClass: r,
 		order: t
 	};
-}).filter((e) => e !== null), _a = [
+}).filter((e) => e !== null), va = [
 	"area",
 	"floor",
 	"label",
@@ -6861,7 +6862,7 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 	"hidden_by",
 	"device_manufacturer",
 	"device_model"
-], va = [
+], ya = [
 	"state",
 	"name",
 	"attributes",
@@ -6870,12 +6871,12 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 	"last_triggered",
 	"level",
 	"group"
-], ya = (e, t, n, r, i, a, o) => {
+], ba = (e, t, n, r, i, a, o) => {
 	let s = [];
-	if (Array.isArray(e.filters)) s = e.filters.filter((e) => _a.includes(e.key));
+	if (Array.isArray(e.filters)) s = e.filters.filter((e) => va.includes(e.key));
 	else {
 		let t = e;
-		_a.forEach((e) => {
+		va.forEach((e) => {
 			t[e] !== void 0 && s.push({
 				key: e,
 				value: t[e]
@@ -6888,25 +6889,25 @@ var da = (e, t, n, r) => r ? [] : Object.values(e).filter((e) => e.entity_id.sta
 		if (c.has(e.entity_id)) return !1;
 		if (!s.length) return !0;
 		let t = { entity_id: e.entity_id };
-		return s.every((e) => wa({ labels: o }, t, e, {
+		return s.every((e) => Ta({ labels: o }, t, e, {
 			entityMap: r,
 			deviceMap: i,
 			areaMap: a
 		}));
 	}).map((e) => e.entity_id);
-}, ba = (e, t, n, r, i, a, o) => {
+}, xa = (e, t, n, r, i, a, o) => {
 	let s = [];
-	if (Array.isArray(t.filters)) s = t.filters.filter((e) => !_a.includes(e.key));
+	if (Array.isArray(t.filters)) s = t.filters.filter((e) => !va.includes(e.key));
 	else {
 		let e = t;
-		va.forEach((t) => {
+		ya.forEach((t) => {
 			e[t] !== void 0 && s.push({
 				key: t,
 				value: e[t]
 			});
 		});
 	}
-	return s.length ? n.map((e) => r[e]).filter((t) => t ? s.every((n) => wa(e, t, n, {
+	return s.length ? n.map((e) => r[e]).filter((t) => t ? s.every((n) => Ta(e, t, n, {
 		entityMap: i,
 		deviceMap: a,
 		areaMap: o
@@ -6948,8 +6949,8 @@ function X(e, t) {
 	}
 	return e === t;
 }
-var xa = (e, t) => e?.area_id ? e.area_id : e?.device_id ? t?.get(e.device_id)?.area_id : void 0, Sa = (e) => (t, n) => X(e(t), typeof n == "string" && /^[<>]=?\s*\d+$/.test(n) ? `${n}m` : n), Ca = {
-	area: (e, t, { deviceMap: n }, r) => X(xa(r, n), t),
+var Sa = (e, t) => e?.area_id ? e.area_id : e?.device_id ? t?.get(e.device_id)?.area_id : void 0, Ca = (e) => (t, n) => X(e(t), typeof n == "string" && /^[<>]=?\s*\d+$/.test(n) ? `${n}m` : n), wa = {
+	area: (e, t, { deviceMap: n }, r) => X(Sa(r, n), t),
 	domain: (e, t) => X(R(e.entity_id), t),
 	entity_id: (e, t) => X(e.entity_id, t),
 	state: (e, t) => X(e.state, t),
@@ -6977,7 +6978,7 @@ var xa = (e, t) => e?.area_id ? e.area_id : e?.device_id ? t?.get(e.device_id)?.
 		return !!(i?.labels?.some(o) || i?.device_id && (n?.get(i.device_id))?.labels?.some(o));
 	},
 	floor: (e, t, { deviceMap: n, areaMap: r }, i) => {
-		let a = xa(i, n);
+		let a = Sa(i, n);
 		return a ? X(r?.get(a)?.floor_id, t) : !1;
 	},
 	hidden_by: (e, t, n, r) => X(r?.hidden_by, t),
@@ -6991,13 +6992,13 @@ var xa = (e, t) => e?.area_id ? e.area_id : e?.device_id ? t?.get(e.device_id)?.
 		let i = n?.get(r.device_id);
 		return X(i?.model, t);
 	},
-	last_changed: Sa((e) => e.last_changed),
-	last_updated: Sa((e) => e.last_updated),
-	last_triggered: Sa((e) => e.attributes.last_triggered),
+	last_changed: Ca((e) => e.last_changed),
+	last_updated: Ca((e) => e.last_updated),
+	last_triggered: Ca((e) => e.attributes.last_triggered),
 	group: (e, t, { card: n }) => !!n.hass.states[t]?.attributes?.entity_id?.includes(e.entity_id)
 };
-function wa(e, t, n, r) {
-	let i = r.entityMap?.get(t.entity_id), a = Ca[n.key];
+function Ta(e, t, n, r) {
+	let i = r.entityMap?.get(t.entity_id), a = wa[n.key];
 	return !a || a(t, n.value, {
 		...r,
 		card: e
@@ -7005,7 +7006,7 @@ function wa(e, t, n, r) {
 }
 //#endregion
 //#region src/card.ts
-var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e === n && e.every((e) => t[e] === r[e]), Z = class extends k {
+var Ea = (e) => e === "standard" ? "" : `${e}-mode`, Da = ([e, t], [n, r]) => e === n && e.every((e) => t[e] === r[e]), Z = class extends k {
 	constructor(...e) {
 		super(...e), this.selectedDomain = null, this.selectedDeviceClass = null, this.hiddenEntities = [], this.hiddenLabels = [], this.hiddenAreas = [], this.hide_person = !1, this.hide_content_name = !1, this.list_mode = !1, this.design = "standard", this.no_background = !1, this.badge_color = "", this.badge_text_color = "", this.selectedGroup = null, this._shouldHideCard = !1, this.__registryEntities = [], this.__registryDevices = [], this.__registryAreas = [], this.labels = [], this.__registryFetchInProgress = !1, this._parsedGlobalCss = {}, this._parsedGlobalIconCss = {}, this._parsedGlobalCardCss = {}, this._parsedGlobalNameCss = {}, this._parsedGlobalStateCss = {}, this._computeIncludedIdsMemo = I((e, t, n, r, i, a, o, s, c) => mi(e || {}, t || {}, n || {}, {
 			area: r,
@@ -7014,17 +7015,17 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 			hiddenAreas: o,
 			hiddenLabels: s,
 			hiddenEntities: c
-		}, ki)), this._mapIdsToStatesMemo = I(hi, Ea), this._customizationIndexMemo = I(qi), this._computePersonIdsMemo = I(da), this._mapPersonIdsToStatesMemo = I(fa, Ea), this._computeExtraItemsMemo = I(pa, (e, t) => {
+		}, U)), this._mapIdsToStatesMemo = I(hi, Da), this._customizationIndexMemo = I(Ki), this._computePersonIdsMemo = I(fa), this._mapPersonIdsToStatesMemo = I(pa, Da), this._computeExtraItemsMemo = I(ma, (e, t) => {
 			let [n, r, i] = e, [a, o, s] = t;
 			if (n !== a || i !== s) return !1;
 			let c = n.extra_entities;
 			if (!c) return !0;
 			for (let e of c) if (r[e] !== o[e]) return !1;
 			return !0;
-		}), this._computeGroupItemsMemo = I(ma), this._computeDomainItemsMemo = I(ha), this._computeDeviceClassItemsMemo = I(ga), this._computeEntityMap = I((e) => new Map(e.map((e) => [e.entity_id, e]))), this._computeDeviceMap = I((e) => new Map(e.map((e) => [e.id, e]))), this._computeAreaMap = I((e) => new Map(e.map((e) => [e.area_id, e]))), this._computeGroupCandidatesMemo = I((e, t, n, r, i, a) => {
+		}), this._computeGroupItemsMemo = I(ha), this._computeDomainItemsMemo = I(ga), this._computeDeviceClassItemsMemo = I(_a), this._computeEntityMap = I((e) => new Map(e.map((e) => [e.entity_id, e]))), this._computeDeviceMap = I((e) => new Map(e.map((e) => [e.id, e]))), this._computeAreaMap = I((e) => new Map(e.map((e) => [e.area_id, e]))), this._computeGroupCandidatesMemo = I((e, t, n, r, i, a) => {
 			let o = /* @__PURE__ */ new Map(), s = this._computeEntityMap(t), c = this._computeDeviceMap(n), l = this._computeAreaMap(r);
 			return e.forEach((e) => {
-				let n = ya(e, t, i, s, c, l, a);
+				let n = ba(e, t, i, s, c, l, a);
 				o.set(e.group_id, n);
 			}), o;
 		}), this._computeGroupResultsMemo = I((e, t, n, r, i, a, o) => {
@@ -7036,10 +7037,10 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 				labels: o
 			}, l = this._computeEntityMap(r), u = this._computeDeviceMap(i), d = this._computeAreaMap(a);
 			return n.forEach((n) => {
-				let r = e.get(n.group_id) || [], i = ba(c, n, r, t, l, u, d);
+				let r = e.get(n.group_id) || [], i = xa(c, n, r, t, l, u, d);
 				s.set(n.group_id, i);
 			}), s;
-		}), this._baseEntitiesCache = /* @__PURE__ */ new WeakMap(), this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Vi(this.hass, e, t, n), this._handlePersonAction = (e) => (t) => {
+		}), this._baseEntitiesCache = /* @__PURE__ */ new WeakMap(), this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Bi(this.hass, e, t, n), this._handlePersonAction = (e) => (t) => {
 			t.stopPropagation(), this.showMoreInfo(e);
 		}, this._domainActionHandlers = /* @__PURE__ */ new Map(), this._computeActionHandler = I((e, t) => ci({
 			hasHold: e,
@@ -7120,7 +7121,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 		if (!e) throw Error("Invalid configuration.");
 		this._config = e, this.hide_person = e.hide_person !== void 0 && e.hide_person, this.hide_content_name = e.hide_content_name !== void 0 && e.hide_content_name, this.list_mode = e.list_mode !== void 0 && e.list_mode, this.design = e.display_mode || "standard", this.no_background = !!e.no_background, this.badge_color = e.badge_color || "", this.badge_text_color = e.badge_text_color || "", this.hiddenEntities = e.hidden_entities || [], this.hiddenLabels = e.hidden_labels || [], this.hiddenAreas = e.hidden_areas || [];
 		let t = this._config.styles ?? {};
-		this._parsedGlobalCardCss = G(t.card), this._parsedGlobalCss = G(t.button), this._parsedGlobalIconCss = G(t.icon), this._parsedGlobalNameCss = G(t.name), this._parsedGlobalStateCss = G(t.state);
+		this._parsedGlobalCardCss = K(t.card), this._parsedGlobalCss = K(t.button), this._parsedGlobalIconCss = K(t.icon), this._parsedGlobalNameCss = K(t.name), this._parsedGlobalStateCss = K(t.state);
 	}
 	_showPopup(e, t, n) {
 		e.dispatchEvent(new CustomEvent("show-dialog", {
@@ -7136,7 +7137,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 	}
 	_openDomainPopup(e) {
 		let t = "Details";
-		typeof e == "string" ? t = $i(this._config, e, void 0, void 0, this._custMap) || this.computeLabel({ name: e }) : typeof e == "number" && this._config.content?.[e] && (t = this._config.content[e]);
+		typeof e == "string" ? t = Qi(this._config, e, void 0, void 0, this._custMap) || this.computeLabel({ name: e }) : typeof e == "number" && this._config.content?.[e] && (t = this._config.content[e]);
 		let n = [], r = [];
 		if (typeof e == "number") {
 			let t = this._config.content?.[e];
@@ -7234,12 +7235,12 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 	toggleDomain(e, t) {
 		e ??= this.selectedDomain, t ??= this.selectedDeviceClass;
 		let n = this._isOn(e, t);
-		ca(this.hass, n, e);
+		sa(this.hass, n, e);
 	}
 	_handleDomainAction(e, t) {
 		let n = B(e, t), r = this._domainActionHandlers.get(n);
 		return r || (r = (n) => {
-			ua(this, this.hass, this._config, e, t, n, {
+			la(this, this.hass, this._config, e, t, n, {
 				showMoreInfo: (e) => {
 					let t = this.hass.states[e];
 					t && this.showMoreInfo(t);
@@ -7253,7 +7254,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 	}
 	_handleGroupAction(e, t, n) {
 		return (r) => {
-			ua(this, this.hass, this._config, e, void 0, r, {
+			la(this, this.hass, this._config, e, void 0, r, {
 				showMoreInfo: (e) => {
 					let t = this.hass.states[e];
 					t && this.showMoreInfo(t);
@@ -7264,7 +7265,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 						let n = R(t.entity_id);
 						e.set(n, [...e.get(n) ?? [], t]);
 					}
-					e.forEach((e, t) => ca(this.hass, e, t));
+					e.forEach((e, t) => sa(this.hass, e, t));
 				},
 				selectDomain: () => {
 					this.selectedGroup = t;
@@ -7273,10 +7274,10 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 		};
 	}
 	getCustomizationForType(e) {
-		return K(this._config, e, this._custMap);
+		return q(this._config, e, this._custMap);
 	}
 	_getIconStyles(e, t = {}) {
-		return sa(e, t);
+		return oa(e, t);
 	}
 	_computeBadgeStyles(e) {
 		let t = e?.badge_color || this.badge_color || void 0, n = e?.badge_text_color || this.badge_text_color || void 0;
@@ -7284,20 +7285,20 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 			badgeColor: t,
 			badgeTextColor: n,
 			badgeStyles: {
-				"--status-card-badge-color": oa(t),
-				"--status-card-badge-text-color": oa(n)
+				"--status-card-badge-color": aa(t),
+				"--status-card-badge-text-color": aa(n)
 			}
 		};
 	}
 	_computeButtonStyles(e) {
-		let t = Hi(e?.styles?.button || e?.styles?.card, e);
+		let t = Vi(e?.styles?.button || e?.styles?.card, e);
 		return {
 			...this._parsedGlobalCss,
 			...t
 		};
 	}
 	_computeCustomIconStyles(e) {
-		let t = e?._parsedIconCss || G(e?.styles?.icon);
+		let t = e?._parsedIconCss || K(e?.styles?.icon);
 		return {
 			...this._parsedGlobalIconCss,
 			...t
@@ -7326,14 +7327,14 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 		let { ah: t, contentClasses: n, iconStyles: r, badgeStyles: i, buttonStyles: a, customIconStyles: o, showBadge: s, design: c } = this._computeTabStyles(e.customization, e.iconType, {
 			color: e.color,
 			background_color: e.background_color
-		}), l = Ki(e.customization?._countLevels, e.count);
+		}), l = Gi(e.customization?._countLevels, e.count);
 		return w`
       <ha-tab-group-tab
         slot="nav"
         panel=${e.panel}
         @action=${e.handler}
         .actionHandler=${t}
-        class=${Ta(c)}
+        class=${Ea(c)}
         style=${F(i)}
         data-badge=${tt(s ? String(e.count) : void 0)}
       >
@@ -7421,7 +7422,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 	renderGroupTab(e, t) {
 		let n = this._groupResults().get(e.group_id) || [];
 		if (!n.length) return w``;
-		let r = e.group_id || `${this.hass.localize("component.group.entity_component._.name")} ${t + 1}`, i = e.group_icon || "M5 5V19H7V21H3V3H7V5H5M20 7H7V9H20V7M20 11H7V13H20V11M20 15H7V17H20V15Z", a = Qi(this._config, r, void 0, this._custMap), o = Zi(this._config, r, void 0, this._custMap), s = this.getCustomizationForType(r);
+		let r = e.group_id || `${this.hass.localize("component.group.entity_component._.name")} ${t + 1}`, i = e.group_icon || "M5 5V19H7V21H3V3H7V5H5M20 7H7V9H20V7M20 11H7V13H20V11M20 15H7V17H20V15Z", a = Zi(this._config, r, void 0, this._custMap), o = Xi(this._config, r, void 0, this._custMap), s = this.getCustomizationForType(r);
 		return this._renderTabShell({
 			panel: "group-" + t,
 			handler: this._handleGroupAction(r, t, n),
@@ -7439,17 +7440,17 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 	renderItemTab(e) {
 		let t = e.domain, n = e.deviceClass, r = this._isOn(t, n), i = this._totalEntities(t, n), a = this._shouldShowTotalEntities(t, n) ? i : r;
 		if (!a.length) return w``;
-		let o = Qi(this._config, t, n, this._custMap), s = this.getCustomizationForType(B(t, n)), c = $i(this._config, t, n, void 0, this._custMap) || this.computeLabel({ name: n || t }), l;
-		return l = this._shouldShowTotalNumbers(t, n) ? `${r.length}/${i.length} ${aa(this.hass, this._config, t, n, void 0, this._custMap)}` : this._shouldShowTotalEntities(t, n) ? `${i.length}` : `${r.length} ${aa(this.hass, this._config, t, n, void 0, this._custMap)}`, this._renderTabShell({
+		let o = Zi(this._config, t, n, this._custMap), s = this.getCustomizationForType(B(t, n)), c = Qi(this._config, t, n, void 0, this._custMap) || this.computeLabel({ name: n || t }), l;
+		return l = this._shouldShowTotalNumbers(t, n) ? `${r.length}/${i.length} ${ia(this.hass, this._config, t, n, void 0, this._custMap)}` : this._shouldShowTotalEntities(t, n) ? `${i.length}` : `${r.length} ${ia(this.hass, this._config, t, n, void 0, this._custMap)}`, this._renderTabShell({
 			panel: n || t,
 			handler: this._handleDomainAction(t, n),
 			customization: s,
 			iconType: "domain",
 			color: o,
-			background_color: Zi(this._config, t, n, this._custMap),
+			background_color: Xi(this._config, t, n, this._custMap),
 			count: a.length,
 			entityClass: "entity",
-			icon: this._renderIcon(Yi(this._config, t, n, void 0, this._custMap)),
+			icon: this._renderIcon(Ji(this._config, t, n, void 0, this._custMap)),
 			name: c,
 			state: l
 		});
@@ -7464,13 +7465,13 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
         slot="nav"
         @action=${this._handlePersonAction(e)}
         .actionHandler=${this._computeActionHandler(!1, !1)}
-        class=${Ta(this.design)}
+        class=${Ea(this.design)}
       >
         ${this.design === "badge" ? w`<div
               class="person-badge"
               style=${F({
-			"--status-card-badge-color": oa(l),
-			"--status-card-badge-text-color": oa(this.badge_text_color)
+			"--status-card-badge-color": aa(l),
+			"--status-card-badge-text-color": aa(this.badge_text_color)
 		})}
             >
               ${this._renderIcon(u)}
@@ -7496,7 +7497,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
                       ${e.attributes.friendly_name?.split(" ")[0] || ""}
                     </div>`}
                 <div class="entity-state">
-                  ${aa(this.hass, this._config, "person", void 0, t?.state, this._custMap)}
+                  ${ia(this.hass, this._config, "person", void 0, t?.state, this._custMap)}
                 </div>
               </div>`}
         </div>
@@ -7534,7 +7535,7 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
     `;
 	}
 	static get styles() {
-		return [Ui];
+		return [Hi];
 	}
 	static getConfigElement() {
 		return document.createElement("status-card-editor");
@@ -7543,17 +7544,17 @@ var Ta = (e) => e === "standard" ? "" : `${e}-mode`, Ea = ([e, t], [n, r]) => e 
 		return {};
 	}
 };
-q([A({ type: Object })], Z.prototype, "_config", void 0), q([j()], Z.prototype, "selectedDomain", void 0), q([j()], Z.prototype, "selectedDeviceClass", void 0), q([j()], Z.prototype, "hiddenEntities", void 0), q([j()], Z.prototype, "hiddenLabels", void 0), q([j()], Z.prototype, "hiddenAreas", void 0), q([j()], Z.prototype, "hide_person", void 0), q([j()], Z.prototype, "hide_content_name", void 0), q([j()], Z.prototype, "list_mode", void 0), q([j()], Z.prototype, "design", void 0), q([j()], Z.prototype, "no_background", void 0), q([j()], Z.prototype, "badge_color", void 0), q([j()], Z.prototype, "badge_text_color", void 0), q([j()], Z.prototype, "selectedGroup", void 0), q([A({ attribute: !1 })], Z.prototype, "hass", void 0), q([j()], Z.prototype, "_shouldHideCard", void 0), q([j()], Z.prototype, "__registryEntities", void 0), q([j()], Z.prototype, "__registryDevices", void 0), q([j()], Z.prototype, "__registryAreas", void 0), q([j()], Z.prototype, "labels", void 0), q([j()], Z.prototype, "_parsedGlobalCss", void 0), q([j()], Z.prototype, "_parsedGlobalIconCss", void 0), q([j()], Z.prototype, "_parsedGlobalCardCss", void 0), q([j()], Z.prototype, "_parsedGlobalNameCss", void 0), q([j()], Z.prototype, "_parsedGlobalStateCss", void 0), Z = q([Re("status-card")], Z);
+J([A({ type: Object })], Z.prototype, "_config", void 0), J([j()], Z.prototype, "selectedDomain", void 0), J([j()], Z.prototype, "selectedDeviceClass", void 0), J([j()], Z.prototype, "hiddenEntities", void 0), J([j()], Z.prototype, "hiddenLabels", void 0), J([j()], Z.prototype, "hiddenAreas", void 0), J([j()], Z.prototype, "hide_person", void 0), J([j()], Z.prototype, "hide_content_name", void 0), J([j()], Z.prototype, "list_mode", void 0), J([j()], Z.prototype, "design", void 0), J([j()], Z.prototype, "no_background", void 0), J([j()], Z.prototype, "badge_color", void 0), J([j()], Z.prototype, "badge_text_color", void 0), J([j()], Z.prototype, "selectedGroup", void 0), J([A({ attribute: !1 })], Z.prototype, "hass", void 0), J([j()], Z.prototype, "_shouldHideCard", void 0), J([j()], Z.prototype, "__registryEntities", void 0), J([j()], Z.prototype, "__registryDevices", void 0), J([j()], Z.prototype, "__registryAreas", void 0), J([j()], Z.prototype, "labels", void 0), J([j()], Z.prototype, "_parsedGlobalCss", void 0), J([j()], Z.prototype, "_parsedGlobalIconCss", void 0), J([j()], Z.prototype, "_parsedGlobalCardCss", void 0), J([j()], Z.prototype, "_parsedGlobalNameCss", void 0), J([j()], Z.prototype, "_parsedGlobalStateCss", void 0), Z = J([Re("status-card")], Z);
 //#endregion
 //#region src/style-guide.ts
-var Da = {
+var Oa = {
 	card: "Card Container (Background, Border)",
 	button: "Item Container (Background, Border)",
 	icon: "Item Icon",
 	name: "Entity Name",
 	state: "Entity State Value"
 };
-function Oa(e, t) {
+function ka(e, t) {
 	return w`
     <ha-alert alert-type="info" title="Style Guide">
       <p>
@@ -7561,7 +7562,7 @@ function Oa(e, t) {
         <strong>Identifiers:</strong>
       </p>
       <ul>
-        ${e.map((e) => w`<li><b>${e}</b>: ${Da[e]}</li>`)}
+        ${e.map((e) => w`<li><b>${e}</b>: ${Oa[e]}</li>`)}
       </ul>
       <p>
         <strong>Animations:</strong> <br />
@@ -7574,22 +7575,22 @@ function Oa(e, t) {
 }
 //#endregion
 //#region src/editor-schema.ts
-var ka = [
+var Aa = [
 	"standard",
 	"badge",
 	"chip"
-], Aa = (e) => ({
+], ja = (e) => ({
 	name: "display_mode",
 	selector: { select: {
 		mode: "dropdown",
-		options: ka.map((t) => ({
+		options: Aa.map((t) => ({
 			value: t,
-			label: U(`design_${t}`, e.locale.language)
+			label: W(`design_${t}`, e.locale.language)
 		}))
 	} }
 });
-function ja(e, t, n, r, i) {
-	let a = (t, n, r) => Vi(e, t, n, r), o = a({ name: "area" }), s = a({ name: "floor" }), c = a({ name: "name" }), l = a({ name: "state" });
+function Ma(e, t, n, r, i) {
+	let a = (t, n, r) => Bi(e, t, n, r), o = a({ name: "area" }), s = a({ name: "floor" }), c = a({ name: "name" }), l = a({ name: "state" });
 	return [
 		{
 			name: "person",
@@ -7721,9 +7722,9 @@ function ja(e, t, n, r, i) {
 		}
 	];
 }
-function Ma(e, t) {
+function Na(e, t) {
 	return [
-		Aa(e),
+		ja(e),
 		{
 			name: "",
 			type: "grid",
@@ -7813,7 +7814,7 @@ function Ma(e, t) {
 		}
 	];
 }
-function Na() {
+function Pa() {
 	let e = [
 		"more-info",
 		"toggle",
@@ -7837,8 +7838,8 @@ function Na() {
 		}
 	];
 }
-var Pa = (e, t, n, r, i) => e === "domain" ? [
-	Aa(n),
+var Fa = (e, t, n, r, i) => e === "domain" ? [
+	ja(n),
 	{
 		name: "",
 		type: "grid",
@@ -7946,12 +7947,12 @@ var Pa = (e, t, n, r, i) => e === "domain" ? [
 			include_state: !0
 		} }
 	}
-], Fa = () => [{
+], Ia = () => [{
 	name: "styles",
 	selector: { object: {} }
-}], Ia = "button:\n  --mdc-icon-size: 24px;\n  border: none;\n  color: green;\nicon:\n  animation: spin 2s linear infinite;\n  --mdc-icon-size: 40px;\n  color: var(--primary-color);\nname:\n  font-size: 15px;", La = "\ncount:  # optional, highest reached min wins\n  - min: 3\n    icon: \"color: orange;\"\n  - min: 6\n    icon: \"color: red; animation: pulse 1s infinite;\"", Q = class extends k {
+}], La = "button:\n  --mdc-icon-size: 24px;\n  border: none;\n  color: green;\nicon:\n  animation: spin 2s linear infinite;\n  --mdc-icon-size: 40px;\n  color: var(--primary-color);\nname:\n  font-size: 15px;", Ra = "\ncount:  # optional, highest reached min wins\n  - min: 3\n    icon: \"color: orange;\"\n  - min: 6\n    icon: \"color: red; animation: pulse 1s infinite;\"", Q = class extends k {
 	constructor(...e) {
-		super(...e), this.isGroup = !1, this._activeTab = "appearance", this._computeLabel = (e) => Vi(this.hass, e);
+		super(...e), this.isGroup = !1, this._activeTab = "appearance", this._computeLabel = (e) => Bi(this.hass, e);
 	}
 	willUpdate(e) {
 		e.has("config") && this.config && (this._config = {
@@ -7962,7 +7963,7 @@ var Pa = (e, t, n, r, i) => e === "domain" ? [
 	render() {
 		if (!this.hass || !this.config) return w``;
 		let e;
-		this._activeTab === "appearance" ? e = Pa(this.getSchema, this.config?.type, this.hass, this._config?.display_mode === "badge", this.isGroup) : this._activeTab === "actions" ? e = Na() : this._activeTab === "style" && (e = Fa());
+		this._activeTab === "appearance" ? e = Fa(this.getSchema, this.config?.type, this.hass, this._config?.display_mode === "badge", this.isGroup) : this._activeTab === "actions" ? e = Pa() : this._activeTab === "style" && (e = Ia());
 		let t = { ...this._config };
 		return w`
       <ha-tab-group>
@@ -7982,24 +7983,24 @@ var Pa = (e, t, n, r, i) => e === "domain" ? [
           .active=${this._activeTab === "style"}
           @click=${() => this._activeTab = "style"}
         >
-          ${U("style", this.hass.locale.language)}
+          ${W("style", this.hass.locale.language)}
         </ha-tab-group-tab>
         ${this.getSchema === "domain" ? w`
               <ha-tab-group-tab
                 .active=${this._activeTab === "popup"}
                 @click=${() => this._activeTab = "popup"}
               >
-                ${U("popup_card", this.hass.locale.language)}
+                ${W("popup_card", this.hass.locale.language)}
               </ha-tab-group-tab>
             ` : ""}
       </ha-tab-group>
       ${this._activeTab === "style" ? w`
-            ${Oa([
+            ${ka([
 			"button",
 			"icon",
 			"name",
 			"state"
-		], this.getSchema === "domain" ? Ia + La : Ia)}
+		], this.getSchema === "domain" ? La + Ra : La)}
           ` : ""}
       ${this._activeTab === "popup" ? this._renderPopupTab() : w`
             <ha-form
@@ -8131,10 +8132,10 @@ var Pa = (e, t, n, r, i) => e === "domain" ? [
     `;
 	}
 };
-q([A({ attribute: !1 })], Q.prototype, "config", void 0), q([A({ attribute: !1 })], Q.prototype, "hass", void 0), q([A({ attribute: !1 })], Q.prototype, "lovelace", void 0), q([A({ type: Number })], Q.prototype, "index", void 0), q([A()], Q.prototype, "getSchema", void 0), q([A({ type: Boolean })], Q.prototype, "isGroup", void 0), q([j()], Q.prototype, "_config", void 0), q([j()], Q.prototype, "_activeTab", void 0), Q = q([Re("status-card-item-editor")], Q);
+J([A({ attribute: !1 })], Q.prototype, "config", void 0), J([A({ attribute: !1 })], Q.prototype, "hass", void 0), J([A({ attribute: !1 })], Q.prototype, "lovelace", void 0), J([A({ type: Number })], Q.prototype, "index", void 0), J([A()], Q.prototype, "getSchema", void 0), J([A({ type: Boolean })], Q.prototype, "isGroup", void 0), J([j()], Q.prototype, "_config", void 0), J([j()], Q.prototype, "_activeTab", void 0), Q = J([Re("status-card-item-editor")], Q);
 //#endregion
 //#region src/items-editor.ts
-var Ra = class extends k {
+var za = class extends k {
 	constructor(...e) {
 		super(...e), this.SelectOptions = [], this._entityKeys = /* @__PURE__ */ new WeakMap();
 	}
@@ -8150,7 +8151,7 @@ var Ra = class extends k {
             <div class="customize-item">
               <ha-selector
                 .hass=${this.hass}
-                .label=${U("edit_domains_dc", this.hass.locale.language)}
+                .label=${W("edit_domains_dc", this.hass.locale.language)}
                 .required=${!1}
                 .selector=${{ select: {
 			options: this.SelectOptions,
@@ -8180,7 +8181,7 @@ var Ra = class extends k {
         <div class="add-item row">
           <ha-selector
             .hass=${this.hass}
-            .label=${U("edit_domains_dc", this.hass.locale.language)}
+            .label=${W("edit_domains_dc", this.hass.locale.language)}
             .required=${!1}
             .selector=${{ select: {
 			options: t,
@@ -8258,11 +8259,11 @@ var Ra = class extends k {
     `;
 	}
 };
-q([A({ attribute: !1 })], Ra.prototype, "hass", void 0), q([A({ type: Array })], Ra.prototype, "SelectOptions", void 0), q([A({ attribute: !1 })], Ra.prototype, "customization", void 0), Ra = q([Re("status-items-editor")], Ra);
+J([A({ attribute: !1 })], za.prototype, "hass", void 0), J([A({ type: Array })], za.prototype, "SelectOptions", void 0), J([A({ attribute: !1 })], za.prototype, "customization", void 0), za = J([Re("status-items-editor")], za);
 //#endregion
 //#region src/editor.ts
-var za = "card:\n  background-color: rgba(255, 0, 0, 0.1);\n  border: none;\nicon:\n  animation: spin 2s linear infinite;\n  --mdc-icon-size: 40px;\n  color: var(--primary-color);\nname:\n  font-size: 15px;", Ba = [...ki, "person"];
-function Va(e, t) {
+var Ba = "card:\n  background-color: rgba(255, 0, 0, 0.1);\n  border: none;\nicon:\n  animation: spin 2s linear infinite;\n  --mdc-icon-size: 40px;\n  color: var(--primary-color);\nname:\n  font-size: 15px;", Va = [...U, "person"];
+function Ha(e, t) {
 	let { [t]: n, ...r } = e;
 	return r;
 }
@@ -8276,16 +8277,16 @@ var $ = class extends k {
 				key: "",
 				value: ""
 			}]
-		}], this._activeTab = "config", this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Vi(this.hass, e, t, n), this._filterInitialized = !1, this._lastFilter = {
+		}], this._activeTab = "config", this.computeLabel = (e, t, n) => !this.hass || !e ? e?.name || "" : Bi(this.hass, e, t, n), this._filterInitialized = !1, this._lastFilter = {
 			area: [],
 			floor: [],
 			label: []
 		}, this._groupPreviousIds = /* @__PURE__ */ new Map(), this._schema = I((e, t, n, r, i, a) => {
 			switch (e) {
-				case "appearance": return Ma(this.hass, a);
-				case "actions": return Na();
-				case "style": return Fa();
-				default: return ja(this.hass, t, n, r, i);
+				case "appearance": return Na(this.hass, a);
+				case "actions": return Pa();
+				case "style": return Ia();
+				default: return Ma(this.hass, t, n, r, i);
 			}
 		}), this._toggleschema = I((e) => [{
 			name: "content",
@@ -8395,13 +8396,13 @@ var $ = class extends k {
 		}), this._loadRulesetsFromConfig();
 	}
 	_updateAreaFloorInConfig() {
-		this._config && this._config.filter && (this._config.filter === "area" && this._config.floor !== void 0 ? (this._config = Va(this._config, "floor"), L(this, "config-changed", { config: this._config })) : this._config.filter === "floor" && this._config.area !== void 0 && (this._config = Va(this._config, "area"), L(this, "config-changed", { config: this._config })));
+		this._config && this._config.filter && (this._config.filter === "area" && this._config.floor !== void 0 ? (this._config = Ha(this._config, "floor"), L(this, "config-changed", { config: this._config })) : this._config.filter === "floor" && this._config.area !== void 0 && (this._config = Ha(this._config, "area"), L(this, "config-changed", { config: this._config })));
 	}
 	async updated(e) {
 		super.updated(e);
 		let t = !1;
 		if (this.hass && this._config && e.has("_config")) {
-			if (this._updateAreaFloorInConfig(), (this._config.label_filter === !1 && this._config.label !== void 0 || Array.isArray(this._config.label) && this._config.label.length === 0) && (this._config = Va(this._config, "label"), t = !0), this._config.hide_filter && ![
+			if (this._updateAreaFloorInConfig(), (this._config.label_filter === !1 && this._config.label !== void 0 || Array.isArray(this._config.label) && this._config.label.length === 0) && (this._config = Ha(this._config, "label"), t = !0), this._config.hide_filter && ![
 				"entity",
 				"label",
 				"area"
@@ -8527,7 +8528,7 @@ var $ = class extends k {
 	_normalizeContentEntry(e) {
 		if (e.includes(".")) return e;
 		let { domain: t, deviceClass: n } = bi(e);
-		return Oi[t] || ki.includes(t) ? B(t, n) : e;
+		return Oi[t] || U.includes(t) ? B(t, n) : e;
 	}
 	_labelForTypePair(e) {
 		if (e.includes(".")) return (this.hass?.states?.[e])?.attributes?.friendly_name || e;
@@ -8546,7 +8547,7 @@ var $ = class extends k {
 			area: e,
 			floor: t,
 			label: n
-		}, ki), c = /* @__PURE__ */ new Set(), l = /* @__PURE__ */ new Set();
+		}, U), c = /* @__PURE__ */ new Set(), l = /* @__PURE__ */ new Set();
 		for (let e in s) {
 			if (!Object.prototype.hasOwnProperty.call(s, e)) continue;
 			let t = s[e];
@@ -8697,14 +8698,14 @@ var $ = class extends k {
 			["entity_id", this.hass.localize("ui.dialogs.entity_registry.editor.entity_id")],
 			["floor", this.hass.localize("ui.components.floor-picker.floor")],
 			["group", this.hass.localize("component.group.entity_component._.name")],
-			["hidden_by", U("hidden_by", this.hass.locale.language)],
+			["hidden_by", W("hidden_by", this.hass.locale.language)],
 			["integration", this.hass.localize("ui.components.related-items.integration")],
 			["label", this.hass.localize("ui.components.label-picker.label")],
 			["last_changed", this.hass.localize("ui.components.state-content-picker.last_changed")],
 			["last_triggered", this.hass.localize("component.automation.entity_component._.state_attributes.last_triggered.name")],
 			["last_updated", this.hass.localize("ui.components.state-content-picker.last_updated")],
-			["device_manufacturer", U("manufacturer", this.hass.locale.language)],
-			["device_model", U("model", this.hass.locale.language)],
+			["device_manufacturer", W("manufacturer", this.hass.locale.language)],
+			["device_model", W("model", this.hass.locale.language)],
 			["name", this.hass.localize("ui.common.name")],
 			["state", this.hass.localize("ui.components.selectors.selector.types.state")]
 		];
@@ -8760,12 +8761,12 @@ var $ = class extends k {
 			hiddenAreas: this._config?.hidden_areas ?? [],
 			hiddenLabels: this._config?.hidden_labels ?? [],
 			hiddenEntities: this._config?.hidden_entities ?? []
-		}, i = gi(e, t, n, this.hass?.states || {}, r, Ba), a = Object.values(this.hass.states).filter((e) => R(e.entity_id) === "person");
+		}, i = gi(e, t, n, this.hass?.states || {}, r, Va), a = Object.values(this.hass.states).filter((e) => R(e.entity_id) === "person");
 		if (a.length > 0) {
 			let e = i.person || [], t = new Set(e.map((e) => e.entity_id)), n = a.filter((e) => !t.has(e.entity_id));
 			i.person = [...e, ...n];
 		}
-		let o = Object.fromEntries(Object.entries(i).map(([e, t]) => [e, t.map((e) => e.entity_id)])), s = this._hiddenEntitiesByDomain(), c = this.hass?.states || {}, l = Array.from(/* @__PURE__ */ new Set([...Object.keys(o), ...Object.keys(s)])).filter((e) => Ba.includes(e)), u = Si(c, this.hass.locale.language);
+		let o = Object.fromEntries(Object.entries(i).map(([e, t]) => [e, t.map((e) => e.entity_id)])), s = this._hiddenEntitiesByDomain(), c = this.hass?.states || {}, l = Array.from(/* @__PURE__ */ new Set([...Object.keys(o), ...Object.keys(s)])).filter((e) => Va.includes(e)), u = Si(c, this.hass.locale.language);
 		return l.sort((e, t) => e.localeCompare(t)).map((e) => {
 			let t = /* @__PURE__ */ new Set([...o[e] || [], ...s[e] || []]);
 			return {
@@ -8805,14 +8806,14 @@ var $ = class extends k {
 		let n = this.hass.entities || {}, r = this.hass.devices || {}, i = pi(this.hass.areas || {}), a = this._locationFilter();
 		for (let o of t) {
 			let t = R(o);
-			if (!Ba.includes(t)) continue;
+			if (!Va.includes(t)) continue;
 			let s = n[o];
 			fi(s, s?.device_id ? r[s.device_id] : void 0, i, a) && (e[t] || (e[t] = []), e[t].push(o));
 		}
 		return e;
 	}
 	_domainIcon(e, t) {
-		return Xi(e, t) ?? "M15.07,11.25L14.17,12.17C13.45,12.89 13,13.5 13,15H11V14.5C11,13.39 11.45,12.39 12.17,11.67L13.41,10.41C13.78,10.05 14,9.55 14,9C14,7.89 13.1,7 12,7A2,2 0 0,0 10,9H8A4,4 0 0,1 12,5A4,4 0 0,1 16,9C16,9.88 15.64,10.67 15.07,11.25M13,19H11V17H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z";
+		return Yi(e, t) ?? "M15.07,11.25L14.17,12.17C13.45,12.89 13,13.5 13,15H11V14.5C11,13.39 11.45,12.39 12.17,11.67L13.41,10.41C13.78,10.05 14,9.55 14,9C14,7.89 13.1,7 12,7A2,2 0 0,0 10,9H8A4,4 0 0,1 12,5A4,4 0 0,1 16,9C16,9.88 15.64,10.67 15.07,11.25M13,19H11V17H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z";
 	}
 	_renderEntityRow(e) {
 		let t = this._isHiddenEntity(e);
@@ -8833,7 +8834,7 @@ var $ = class extends k {
 		e.detail.name && (this._activeTab = e.detail.name);
 	}
 	render() {
-		if (!this.hass || !this._config) return w`<div>${U("loading", this.hass?.locale?.language ?? "en")}</div>`;
+		if (!this.hass || !this._config) return w`<div>${W("loading", this.hass?.locale?.language ?? "en")}</div>`;
 		let e = this._schema(this._activeTab, this._config.filter ?? "", this._config.label_filter ?? !1, this._config.multiple_areas ?? !1, this._config.multiple_floors ?? !1, this._config.display_mode === "badge"), t = {
 			content: this.possibleToggleDomains,
 			...this._config
@@ -8870,18 +8871,18 @@ var $ = class extends k {
           panel="style"
           .active=${this._activeTab === "style"}
         >
-          ${U("style", this.hass.locale.language)}
+          ${W("style", this.hass.locale.language)}
         </ha-tab-group-tab>
       </ha-tab-group>
 
       ${this._activeTab === "style" ? w`
-            ${Oa([
+            ${ka([
 			"card",
 			"button",
 			"icon",
 			"name",
 			"state"
-		], za)}
+		], Ba)}
           ` : ""}
 
       <ha-form
@@ -8953,7 +8954,7 @@ var $ = class extends k {
                   class="secondary"
                   .path=${tn}
                 ></ha-svg-icon>
-                ${U("smart_groups", this.hass.locale.language)}
+                ${W("smart_groups", this.hass.locale.language)}
               </div>
               <div class="content">
                 ${this.rulesets.map((e, t) => w`
@@ -9110,7 +9111,7 @@ var $ = class extends k {
     `;
 	}
 };
-q([A({ attribute: !1 })], $.prototype, "hass", void 0), q([A({ attribute: !1 })], $.prototype, "lovelace", void 0), q([A({ type: Object })], $.prototype, "_config", void 0), q([j()], $.prototype, "_subElementEditorDomain", void 0), q([j()], $.prototype, "_subElementEditorEntity", void 0), q([j()], $.prototype, "rulesets", void 0), q([j()], $.prototype, "_activeTab", void 0), $ = q([Re("status-card-editor")], $), console.info(`%c STATUS-CARD %c v${e} `, "color: steelblue; background: black; font-weight: bold;", "color: white ; background: dimgray; font-weight: bold;"), window.customCards = window.customCards || [], window.customCards.push({
+J([A({ attribute: !1 })], $.prototype, "hass", void 0), J([A({ attribute: !1 })], $.prototype, "lovelace", void 0), J([A({ type: Object })], $.prototype, "_config", void 0), J([j()], $.prototype, "_subElementEditorDomain", void 0), J([j()], $.prototype, "_subElementEditorEntity", void 0), J([j()], $.prototype, "rulesets", void 0), J([j()], $.prototype, "_activeTab", void 0), $ = J([Re("status-card-editor")], $), console.info(`%c STATUS-CARD %c v${e} `, "color: steelblue; background: black; font-weight: bold;", "color: white ; background: dimgray; font-weight: bold;"), window.customCards = window.customCards || [], window.customCards.push({
 	type: "status-card",
 	name: "Status Card",
 	preview: !0,
