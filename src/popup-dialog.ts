@@ -35,8 +35,71 @@ import { toggleDomain } from "./card-actions";
 import { StatusCard } from "./card";
 import { PopupCardConfigCache, CardElementCache } from "./ha/types";
 
-export class StatusCardPopup extends LitElement {
+abstract class StatusCardDialogBase extends LitElement {
   @property({ type: Boolean }) public open = false;
+  private _closePromise?: Promise<boolean>;
+  private _closeResolve?: (closed: boolean) => void;
+
+  protected _onClosedCleanup(): void {}
+
+  protected _dispatchClosedEvents(): void {
+    this.dispatchEvent(
+      new CustomEvent("dialog-closed", {
+        bubbles: true,
+        composed: true,
+        detail: { dialog: this.localName },
+      })
+    );
+  }
+
+  protected _resolveClose(closed: boolean): void {
+    const resolve = this._closeResolve;
+    this._closePromise = undefined;
+    this._closeResolve = undefined;
+    resolve?.(closed);
+  }
+
+  public closeDialog(): Promise<boolean> | boolean {
+    if (this._closePromise) return this._closePromise;
+    if (!this.open) return true;
+
+    const dialog = this.renderRoot.querySelector("ha-adaptive-dialog");
+    if (!dialog) {
+      this.open = false;
+      this._onClosedCleanup();
+      this._dispatchClosedEvents();
+      return true;
+    }
+
+    this._closePromise = new Promise<boolean>((resolve) => {
+      this._closeResolve = resolve;
+    });
+    this.open = false;
+    return this._closePromise;
+  }
+
+  protected _close = () => {
+    this.closeDialog();
+  };
+
+  protected _onDialogClosed = (ev: Event) => {
+    const target = ev.target as HTMLElement | null;
+    if (target && target.tagName !== "HA-ADAPTIVE-DIALOG") {
+      return;
+    }
+    this.open = false;
+    this._onClosedCleanup();
+    this._dispatchClosedEvents();
+    this._resolveClose(true);
+  };
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this._resolveClose(true);
+  }
+}
+
+export class StatusCardPopup extends StatusCardDialogBase {
   @property({ type: String }) public title = "";
   @property({ type: String }) public selectedDomain?: string;
   @property({ type: String }) public selectedDeviceClass?: string;
@@ -92,9 +155,8 @@ export class StatusCardPopup extends LitElement {
     this.card = params.card as StatusCard;
     this._cardEls.clear();
     this._showAll = params.initialShowAll ?? false;
+    this._resolveClose(false);
     this.open = true;
-    window.history.pushState({ statusCardPopup: true }, "");
-    this._historyPushed = true;
     await ensureHelpersLoaded();
     if (!customElements.get("hui-tile-card")) {
       try {
@@ -130,42 +192,15 @@ export class StatusCardPopup extends LitElement {
   };
 
 
-  // Our history entry must be removed however the dialog closes (X, ESC, backdrop),
-  // but only once - a close via the browser back button already removed it.
-  private _historyPushed = false;
-
-  private _popHistory() {
-    if (!this._historyPushed) return;
-    this._historyPushed = false;
-    if (window.history.state?.statusCardPopup) {
-      window.history.back();
-    }
-  }
-
-  private _close = () => {
-    if (!this.open) return;
-    this.open = false;
-    this._popHistory();
-  };
-
-  private _onDialogClosed = (ev: Event) => {
-    const target = ev.target as HTMLElement | null;
-    if (target && target.tagName !== 'HA-ADAPTIVE-DIALOG') {
-      return;
-    }
-    this.open = false;
-    this._popHistory();
+  protected _onClosedCleanup(): void {
     this._cardEls.clear();
     this._currentEntitiesCache = [];
     this._popupCardConfigCache.clear();
     this._cardElementCache.clear();
-    this.dispatchEvent(
-      new CustomEvent("dialog-closed", {
-        bubbles: true,
-        composed: true,
-        detail: { dialog: this },
-      })
-    );
+  }
+
+  protected _dispatchClosedEvents(): void {
+    super._dispatchClosedEvents();
     this.dispatchEvent(
       new CustomEvent("popup-closed", {
         bubbles: true,
@@ -173,28 +208,12 @@ export class StatusCardPopup extends LitElement {
         detail: { dialog: this },
       })
     );
-  };
-
-  connectedCallback(): void {
-    super.connectedCallback();
-    window.addEventListener("popstate", this._onPopState);
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    window.removeEventListener("popstate", this._onPopState);
-    this._cardEls.clear();
-    this._currentEntitiesCache = [];
-    this._popupCardConfigCache.clear();
-    this._cardElementCache.clear();
+    this._onClosedCleanup();
   }
-
-  private _onPopState = () => {
-    if (this.open && !window.history.state?.statusCardPopup) {
-      this._historyPushed = false;
-      this.open = false;
-    }
-  };
 
   private _getPopupCardConfig(entity: HassEntity) {
     const card = this.card;
@@ -1013,8 +1032,7 @@ export class StatusCardPopup extends LitElement {
 
 customElements.define("status-card-popup", StatusCardPopup);
 
-class StatusCardPopupConfirmation extends LitElement {
-  @property({ type: Boolean }) public open = false;
+class StatusCardPopupConfirmation extends StatusCardDialogBase {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @property({ attribute: false }) public card?: StatusCard;
   @property({ type: String }) public selectedDomain?: string;
@@ -1030,57 +1048,10 @@ class StatusCardPopupConfirmation extends LitElement {
     this.card = params.card;
     this.selectedDomain = params.selectedDomain;
     this.selectedDeviceClass = params.selectedDeviceClass;
+    this._resolveClose(false);
     this.open = true;
-    window.history.pushState({ statusCardPopupConfirm: true }, "");
-    this._historyPushed = true;
     this.requestUpdate();
   }
-
-  // See StatusCardPopup._popHistory.
-  private _historyPushed = false;
-
-  private _popHistory() {
-    if (!this._historyPushed) return;
-    this._historyPushed = false;
-    if (window.history.state?.statusCardPopupConfirm) {
-      window.history.back();
-    }
-  }
-
-  connectedCallback(): void {
-    super.connectedCallback();
-    window.addEventListener("popstate", this._onPopState);
-  }
-
-  disconnectedCallback(): void {
-    super.disconnectedCallback();
-    window.removeEventListener("popstate", this._onPopState);
-  }
-
-  private _onPopState = () => {
-    if (this.open && !window.history.state?.statusCardPopupConfirm) {
-      this._historyPushed = false;
-      this.open = false;
-    }
-  };
-
-  private _close = () => {
-    if (!this.open) return;
-    this.open = false;
-    this._popHistory();
-  };
-
-  private _onDialogClosed = (ev: Event) => {
-    const target = ev.target as HTMLElement | null;
-    if (target && target.tagName !== 'HA-ADAPTIVE-DIALOG') {
-      return;
-    }
-    this.open = false;
-    this._popHistory();
-    this.dispatchEvent(
-      new CustomEvent("dialog-closed", { bubbles: true, composed: true })
-    );
-  };
 
   private _confirm = () => {
     try {
