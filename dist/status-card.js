@@ -1,5 +1,5 @@
 //#region package.json
-var e = "3.4.0", t = globalThis, n = t.ShadowRoot && (t.ShadyCSS === void 0 || t.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, r = Symbol(), i = /* @__PURE__ */ new WeakMap(), a = class {
+var e = "3.4.1", t = globalThis, n = t.ShadowRoot && (t.ShadyCSS === void 0 || t.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, r = Symbol(), i = /* @__PURE__ */ new WeakMap(), a = class {
 	constructor(e, t, n) {
 		if (this._$cssResult$ = !0, n !== r) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
@@ -6216,7 +6216,7 @@ var ua = class extends k {
 			this.closeDialog();
 		}, this._onDialogClosed = (e) => {
 			let t = e.target;
-			t && t.tagName !== "HA-ADAPTIVE-DIALOG" || (this.open = !1, this._onClosedCleanup(), this._dispatchClosedEvents(), this._resolveClose(!0));
+			t && t.tagName !== "HA-ADAPTIVE-DIALOG" || (this.open = !1, this._onClosedCleanup(), this._dispatchClosedEvents(), this._resolveClose());
 		};
 	}
 	_onClosedCleanup() {}
@@ -6227,9 +6227,9 @@ var ua = class extends k {
 			detail: { dialog: this.localName }
 		}));
 	}
-	_resolveClose(e) {
-		let t = this._closeResolve;
-		this._closePromise = void 0, this._closeResolve = void 0, t?.(e);
+	_resolveClose() {
+		let e = this._closeResolve;
+		this._closePromise = void 0, this._closeResolve = void 0, e?.(!0);
 	}
 	closeDialog() {
 		return this._closePromise ? this._closePromise : this.open ? this.renderRoot.querySelector("ha-adaptive-dialog") ? (this._closePromise = new Promise((e) => {
@@ -6237,7 +6237,7 @@ var ua = class extends k {
 		}), this.open = !1, this._closePromise) : (this.open = !1, this._onClosedCleanup(), this._dispatchClosedEvents(), !0) : !0;
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), this._resolveClose(!0);
+		super.disconnectedCallback(), this._resolveClose();
 	}
 };
 J([A({ type: Boolean })], ua.prototype, "open", void 0);
@@ -6293,7 +6293,7 @@ var Y = class extends ua {
 		return this._hass;
 	}
 	async showDialog(e) {
-		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this._resolveClose(!1), this.open = !0, await Di(), !customElements.get("hui-tile-card")) try {
+		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this._resolveClose(), this.open = !0, await Di(), !customElements.get("hui-tile-card")) try {
 			await customElements.whenDefined("hui-tile-card");
 		} catch (e) {
 			console.debug("status-card: hui-tile-card not defined", e);
@@ -6307,13 +6307,6 @@ var Y = class extends ua {
 	}
 	_onClosedCleanup() {
 		this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear();
-	}
-	_dispatchClosedEvents() {
-		super._dispatchClosedEvents(), this.dispatchEvent(new CustomEvent("popup-closed", {
-			bubbles: !0,
-			composed: !0,
-			detail: { dialog: this }
-		}));
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this._onClosedCleanup();
@@ -6761,7 +6754,7 @@ var da = class extends ua {
 		};
 	}
 	showDialog(e) {
-		this.hass = e.hass, this.card = e.card, this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this._resolveClose(!1), this.open = !0, this.requestUpdate();
+		this.hass = e.hass, this.card = e.card, this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this._resolveClose(), this.open = !0, this.requestUpdate();
 	}
 	render() {
 		if (!this.hass || !this.card) return w``;

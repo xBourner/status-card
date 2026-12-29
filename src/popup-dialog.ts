@@ -52,11 +52,11 @@ abstract class StatusCardDialogBase extends LitElement {
     );
   }
 
-  protected _resolveClose(closed: boolean): void {
+  protected _resolveClose(): void {
     const resolve = this._closeResolve;
     this._closePromise = undefined;
     this._closeResolve = undefined;
-    resolve?.(closed);
+    resolve?.(true);
   }
 
   public closeDialog(): Promise<boolean> | boolean {
@@ -90,12 +90,12 @@ abstract class StatusCardDialogBase extends LitElement {
     this.open = false;
     this._onClosedCleanup();
     this._dispatchClosedEvents();
-    this._resolveClose(true);
+    this._resolveClose();
   };
 
   disconnectedCallback(): void {
     super.disconnectedCallback();
-    this._resolveClose(true);
+    this._resolveClose();
   }
 }
 
@@ -155,7 +155,8 @@ export class StatusCardPopup extends StatusCardDialogBase {
     this.card = params.card as StatusCard;
     this._cardEls.clear();
     this._showAll = params.initialShowAll ?? false;
-    this._resolveClose(false);
+    // Reopened while closing: false would make HA track this dialog twice.
+    this._resolveClose();
     this.open = true;
     await ensureHelpersLoaded();
     if (!customElements.get("hui-tile-card")) {
@@ -197,17 +198,6 @@ export class StatusCardPopup extends StatusCardDialogBase {
     this._currentEntitiesCache = [];
     this._popupCardConfigCache.clear();
     this._cardElementCache.clear();
-  }
-
-  protected _dispatchClosedEvents(): void {
-    super._dispatchClosedEvents();
-    this.dispatchEvent(
-      new CustomEvent("popup-closed", {
-        bubbles: true,
-        composed: true,
-        detail: { dialog: this },
-      })
-    );
   }
 
   disconnectedCallback(): void {
@@ -1048,7 +1038,8 @@ class StatusCardPopupConfirmation extends StatusCardDialogBase {
     this.card = params.card;
     this.selectedDomain = params.selectedDomain;
     this.selectedDeviceClass = params.selectedDeviceClass;
-    this._resolveClose(false);
+    // Reopened while closing: false would make HA track this dialog twice.
+    this._resolveClose();
     this.open = true;
     this.requestUpdate();
   }
