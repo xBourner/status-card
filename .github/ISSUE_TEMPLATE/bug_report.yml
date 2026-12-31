@@ -37,6 +37,7 @@ body:
     description: What version of HA are you running? Please update version if you
       don't see your running verision in this list.
     options:
+    - 2027.1.0b0
     - 2026.12.4
     - 2026.12.3
     - 2026.12.2
@@ -61,19 +62,6 @@ body:
     - 2026.11.0b1
     - 2026.11.0b0
     - 2026.11.0
-    - 2026.10.4
-    - 2026.10.3
-    - 2026.10.2
-    - 2026.10.1
-    - 2026.10.0b7
-    - 2026.10.0b6
-    - 2026.10.0b5
-    - 2026.10.0b4
-    - 2026.10.0b3
-    - 2026.10.0b2
-    - 2026.10.0b1
-    - 2026.10.0b0
-    - 2026.10.0
     default: 0
   validations:
     required: true
