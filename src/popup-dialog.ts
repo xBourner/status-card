@@ -200,8 +200,62 @@ export class StatusCardPopup extends StatusCardDialogBase {
     this._cardElementCache.clear();
   }
 
+  private _statesSubscription?: { active: boolean; unsubscribe?: () => void };
+
+  // Since Home Assistant 2027.1, the dialog manager no longer sets a new hass
+  // when an entity state changes. The new states come from the frontend's
+  // "states" context instead. Older versions don't answer this request and
+  // keep setting a new hass on every state change.
+  private _subscribeEntityStates(): void {
+    if (this._statesSubscription) return;
+    const subscription: { active: boolean; unsubscribe?: () => void } = {
+      active: true,
+    };
+    this._statesSubscription = subscription;
+    const request = new Event("context-request", {
+      bubbles: true,
+      composed: true,
+    }) as Event & Record<string, unknown>;
+    request.context = "states";
+    request.contextTarget = this;
+    request.subscribe = true;
+    request.callback = (
+      states: HomeAssistant["states"] | undefined,
+      unsubscribe?: () => void
+    ) => {
+      if (!subscription.active) {
+        unsubscribe?.();
+        return;
+      }
+      if (subscription.unsubscribe && subscription.unsubscribe !== unsubscribe) {
+        subscription.unsubscribe();
+      }
+      subscription.unsubscribe = unsubscribe;
+      // Skip states the current hass already holds, as on older versions.
+      const hass = this.hass;
+      const current = hass && Object.getOwnPropertyDescriptor(hass, "states");
+      if (!hass || !states || !current || current.value === states) return;
+      this.hass = { ...hass, states };
+    };
+    this.dispatchEvent(request);
+  }
+
+  private _unsubscribeEntityStates(): void {
+    const subscription = this._statesSubscription;
+    if (!subscription) return;
+    this._statesSubscription = undefined;
+    subscription.active = false;
+    subscription.unsubscribe?.();
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this._subscribeEntityStates();
+  }
+
   disconnectedCallback(): void {
     super.disconnectedCallback();
+    this._unsubscribeEntityStates();
     this._onClosedCleanup();
   }
 
