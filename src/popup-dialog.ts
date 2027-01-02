@@ -106,6 +106,11 @@ export class StatusCardPopup extends StatusCardDialogBase {
   @property({ type: String }) public content = "";
   set hass(value: HomeAssistant | undefined) {
     const old = this._hass;
+    // Since 2027.1 hass.states is a live getter: pin it, so old and new differ.
+    if (value && Object.getOwnPropertyDescriptor(value, "states")?.get) {
+      this._statesFromContext = true;
+      value = { ...value };
+    }
     this._hass = value;
     if (this.hasUpdated && old !== value) {
       this._updateCardsHass();
@@ -116,6 +121,7 @@ export class StatusCardPopup extends StatusCardDialogBase {
     return this._hass;
   }
   private _hass?: HomeAssistant;
+  private _statesFromContext = false;
   @property({ attribute: false }) public card!: StatusCard;
   @state() public _showAll = false;
   @state() public selectedGroup?: number;
@@ -158,6 +164,7 @@ export class StatusCardPopup extends StatusCardDialogBase {
     // Reopened while closing: false would make HA track this dialog twice.
     this._resolveClose();
     this.open = true;
+    this._subscribeEntityStates();
     await ensureHelpersLoaded();
     if (!customElements.get("hui-tile-card")) {
       try {
@@ -194,10 +201,64 @@ export class StatusCardPopup extends StatusCardDialogBase {
 
 
   protected _onClosedCleanup(): void {
+    this._unsubscribeEntityStates();
     this._cardEls.clear();
     this._currentEntitiesCache = [];
     this._popupCardConfigCache.clear();
     this._cardElementCache.clear();
+  }
+
+  private _statesSubscription?: { active: boolean; unsubscribe?: () => void };
+
+  // Since Home Assistant 2027.1, the dialog manager no longer sets a new hass
+  // when an entity state changes. The new states come from the frontend's
+  // "states" context instead. Older versions keep setting a new hass on every
+  // state change, so they need no subscription.
+  private _subscribeEntityStates(): void {
+    if (!this._statesFromContext || this._statesSubscription) return;
+    // HA keeps closed dialogs connected, so only subscribe while open.
+    if (!this.open || !this.isConnected) return;
+    const subscription: { active: boolean; unsubscribe?: () => void } = {
+      active: true,
+    };
+    this._statesSubscription = subscription;
+    const request = new Event("context-request", {
+      bubbles: true,
+      composed: true,
+    }) as Event & Record<string, unknown>;
+    request.context = "states";
+    request.contextTarget = this;
+    request.subscribe = true;
+    request.callback = (
+      states: HomeAssistant["states"] | undefined,
+      unsubscribe?: () => void
+    ) => {
+      if (!subscription.active) {
+        unsubscribe?.();
+        return;
+      }
+      if (subscription.unsubscribe && subscription.unsubscribe !== unsubscribe) {
+        subscription.unsubscribe();
+      }
+      subscription.unsubscribe = unsubscribe;
+      const hass = this.hass;
+      if (!hass || !states || hass.states === states) return;
+      this.hass = { ...hass, states };
+    };
+    this.dispatchEvent(request);
+  }
+
+  private _unsubscribeEntityStates(): void {
+    const subscription = this._statesSubscription;
+    if (!subscription) return;
+    this._statesSubscription = undefined;
+    subscription.active = false;
+    subscription.unsubscribe?.();
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this._subscribeEntityStates();
   }
 
   disconnectedCallback(): void {

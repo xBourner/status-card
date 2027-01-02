@@ -1,5 +1,5 @@
 //#region package.json
-var e = "3.4.1", t = globalThis, n = t.ShadowRoot && (t.ShadyCSS === void 0 || t.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, r = Symbol(), i = /* @__PURE__ */ new WeakMap(), a = class {
+var e = "3.4.2", t = globalThis, n = t.ShadowRoot && (t.ShadyCSS === void 0 || t.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, r = Symbol(), i = /* @__PURE__ */ new WeakMap(), a = class {
 	constructor(e, t, n) {
 		if (this._$cssResult$ = !0, n !== r) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
 		this.cssText = e, this.t = t;
@@ -6243,7 +6243,7 @@ var ua = class extends k {
 J([A({ type: Boolean })], ua.prototype, "open", void 0);
 var Y = class extends ua {
 	constructor(...e) {
-		super(...e), this.title = "", this.content = "", this._showAll = !1, this._cardEls = /* @__PURE__ */ new Map(), this._lastEntityIds = [], this._activeEntities = [], this._allEntities = [], this._currentEntitiesCache = [], this._opener = null, this._handleMoreInfo = (e) => {
+		super(...e), this.title = "", this.content = "", this._statesFromContext = !1, this._showAll = !1, this._cardEls = /* @__PURE__ */ new Map(), this._lastEntityIds = [], this._activeEntities = [], this._allEntities = [], this._currentEntitiesCache = [], this._opener = null, this._handleMoreInfo = (e) => {
 			if (this._opener) {
 				e.stopPropagation();
 				let t = new CustomEvent("hass-more-info", {
@@ -6287,13 +6287,13 @@ var Y = class extends ua {
 	}
 	set hass(e) {
 		let t = this._hass;
-		this._hass = e, this.hasUpdated && t !== e && this._updateCardsHass(), this.requestUpdate("hass", t);
+		e && Object.getOwnPropertyDescriptor(e, "states")?.get && (this._statesFromContext = !0, e = { ...e }), this._hass = e, this.hasUpdated && t !== e && this._updateCardsHass(), this.requestUpdate("hass", t);
 	}
 	get hass() {
 		return this._hass;
 	}
 	async showDialog(e) {
-		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this._resolveClose(), this.open = !0, await Di(), !customElements.get("hui-tile-card")) try {
+		if (this.title = e.title ?? this.title, this.hass = e.hass, this._opener = e.opener ?? null, this._activeEntities = e.entities ?? [], this._allEntities = e.allEntities ?? [], (!e.allEntities || e.allEntities.length === 0) && (this._allEntities = this._activeEntities), e.content !== void 0 && (this.content = e.content), this.selectedDomain = e.selectedDomain, this.selectedDeviceClass = e.selectedDeviceClass, this.selectedGroup = e.selectedGroup, this.card = e.card, this._cardEls.clear(), this._showAll = e.initialShowAll ?? !1, this._resolveClose(), this.open = !0, this._subscribeEntityStates(), await Di(), !customElements.get("hui-tile-card")) try {
 			await customElements.whenDefined("hui-tile-card");
 		} catch (e) {
 			console.debug("status-card: hui-tile-card not defined", e);
@@ -6306,7 +6306,35 @@ var Y = class extends ua {
 		}
 	}
 	_onClosedCleanup() {
-		this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear();
+		this._unsubscribeEntityStates(), this._cardEls.clear(), this._currentEntitiesCache = [], this._popupCardConfigCache.clear(), this._cardElementCache.clear();
+	}
+	_subscribeEntityStates() {
+		if (!this._statesFromContext || this._statesSubscription || !this.open || !this.isConnected) return;
+		let e = { active: !0 };
+		this._statesSubscription = e;
+		let t = new Event("context-request", {
+			bubbles: !0,
+			composed: !0
+		});
+		t.context = "states", t.contextTarget = this, t.subscribe = !0, t.callback = (t, n) => {
+			if (!e.active) {
+				n?.();
+				return;
+			}
+			e.unsubscribe && e.unsubscribe !== n && e.unsubscribe(), e.unsubscribe = n;
+			let r = this.hass;
+			r && t && r.states !== t && (this.hass = {
+				...r,
+				states: t
+			});
+		}, this.dispatchEvent(t);
+	}
+	_unsubscribeEntityStates() {
+		let e = this._statesSubscription;
+		e && (this._statesSubscription = void 0, e.active = !1, e.unsubscribe?.());
+	}
+	connectedCallback() {
+		super.connectedCallback(), this._subscribeEntityStates();
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this._onClosedCleanup();
